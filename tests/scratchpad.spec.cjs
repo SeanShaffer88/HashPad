@@ -184,7 +184,7 @@ for (const width of [320, 768, 1024, 1440]) {
     const remote = []
     page.on('pageerror', error => errors.push(error.message))
     page.on('console', message => { if (['error', 'warning'].includes(message.type())) errors.push(message.text()) })
-    page.on('request', request => { if (!request.url().startsWith('http://127.0.0.1:4173/')) remote.push(request.url()) })
+    page.on('request', request => { if (!request.url().startsWith('http://127.0.0.1:4187/')) remote.push(request.url()) })
     await ready(page, payload('# A Quiet Scratchpad\n\nGoal: Share a concise blueprint.\n\n[Repository] - https://github.com/SeanShaffer88/textarea'))
     await expect(page.locator('#drawer')).toBeHidden()
     await page.locator('#drawerToggle').focus()
@@ -240,7 +240,7 @@ test('packed pure helper API preserves document modes and deterministic text ope
 
 test('legacy presentation styles survive without CSS network loads', async ({ page }) => {
   const external = []
-  page.on('request', request => { if (!request.url().startsWith('http://127.0.0.1:4173/')) external.push(request.url()) })
+  page.on('request', request => { if (!request.url().startsWith('http://127.0.0.1:4187/')) external.push(request.url()) })
   await ready(page, hash('Styled safely\0font-size: 23px; color: rgb(10, 20, 30); background-image: url(https://example.invalid/track); cursor: url(https://example.invalid/cursor), auto'))
   await expect(page.locator('#editor')).toHaveValue('Styled safely')
   await expect(page.locator('#editor')).toHaveCSS('font-size', '23px')
@@ -251,7 +251,7 @@ test('legacy presentation styles survive without CSS network loads', async ({ pa
 
 
 test('total URL counter uses exact warning boundaries', async ({ page }) => {
-  const base = 'http://127.0.0.1:4173/textarea/'
+  const base = 'http://127.0.0.1:4187/textarea/'
   for (const [length, status] of [[1999, 'status-ok'], [2000, 'status-warn'], [6000, 'status-warn'], [6001, 'status-crit']]) {
     const fragment = '!' + 'x'.repeat(length - base.length - 2)
     await ready(page, fragment)

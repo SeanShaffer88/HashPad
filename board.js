@@ -37,6 +37,13 @@
     const parsed = parseMarkdown(text), task = parsed.tasks.find(item => item.id === id)
     if (!task) throw new Error('This task changed. Try again.')
     const lines = parsed.lines.slice()
+    if (patch.move) {
+      if (![-1,1].includes(patch.move)) throw new Error('Invalid task order.')
+      const siblings=parsed.tasks.filter(item=>item.column===task.column),index=siblings.findIndex(item=>item.id===id),other=siblings[index+patch.move]
+      if (!other) return text
+      ;[lines[task.line],lines[other.line]]=[lines[other.line],lines[task.line]]
+      return lines.join('\n')
+    }
     if (patch.remove) { lines.splice(task.line, 1); return lines.join('\n') }
     let checked = patch.checked ?? task.checked, target = patch.column || task.column
     if (patch.column) checked = target === 'done'

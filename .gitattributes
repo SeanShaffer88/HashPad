@@ -1,0 +1,5 @@
+vendor/*.js -text
+vendor/*LICENSE* -text
+vendor/*.js -whitespace
+vendor/*LICENSE* -whitespace
+standalone-shell.js text eol=lf

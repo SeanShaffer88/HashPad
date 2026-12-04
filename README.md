@@ -1,10 +1,10 @@
 # HashPad
 
-A stateless browser scratchpad based on [Anton Medvedev’s textarea](https://github.com/antonmedv/textarea), using vanilla JavaScript and native browser APIs. No runtime packages, account, document server, analytics, or external requests are required. The original MIT [LICENSE](LICENSE) covers this fork; the repository owner supplied the HashPad visual reference.
+A browser scratchpad based on [Anton Medvedev’s textarea](https://github.com/antonmedv/textarea), using vanilla JavaScript and native browser APIs. No account, backend, analytics, CDN or external runtime requests are required. Two QR scripts ship locally: Nayuki's MIT encoder and jsQR's Apache-2.0 decoder; see [provenance and notices](vendor/README.md). The original MIT [LICENSE](LICENSE) covers this fork's own code.
 
-## One Text, Four Views
+## Text Views And Portable Workspaces
 
-Open `index.html` from disk or serve the public assets over HTTPS/localhost. Open Tools or press Ctrl/Cmd+Backslash. The four buttons at the top of the drawer select interpretations of **one shared text buffer**; switching views never replaces or reformats its contents.
+Open `index.html` from disk or serve the public assets over HTTPS/localhost. Open Tools or press Ctrl/Cmd+Backslash. Choose from twelve views of the active note's **one shared text buffer**; switching views preserves source. Add named notes to bundle a spec, checklist and budget in one URL (32 notes maximum). Share links include all bundled notes. Ctrl/Cmd+K searches commands; stars store favorite command names locally. See the [expanded toolkit guide](docs/toolkit-guide.md) for new canvases, text tools, QR, snapshots and standalone exports.
 
 - **Note:** native textarea, structured prompt/blueprint/link/spec templates, plain-text copy, built-in Crimson/Gruvbox/Paper themes, and collapsed whole-document transforms. Templates append. JSON errors preserve the text; regex escape quotes metacharacters without executing regex input.
 - **Diff:** two textareas split by the exact boundary `\n---HASHPAD_DIFF---\n`. An existing standalone `===` line is also recognized without changing it. Editing the left side of an unsplit note preserves unsplit text; entering a right side adds the canonical boundary. Compare shows aligned additions/deletions/unchanged lines, including whitespace and trailing empty lines. Bounds: 100,000 characters, 500 lines, 10,000 characters per line on each side, and 250,000 allocated LCS cells.
@@ -17,7 +17,7 @@ Notes containing checkboxes or a Diff boundary offer a subtle view suggestion. C
 
 Copy Edit Link / Copy Read-Only View Link encodes the latest complete shared buffer, active view, and theme. View mode disables data mutation; Clone & Edit retains the text. View mode prevents accidental changes, not copying or creating an editable link. Clipboard failure offers a manual-copy dialog. The URL counter measures the total URL: below 2,000 green, 2,000–6,000 amber, above 6,000 crimson. These are guidance, not guaranteed sharing limits.
 
-Save as TXT or standalone Unicode HTML; Ctrl/Cmd+S exports HTML. Exports contain literal text and no executable user HTML. Ordinary unprotected URLs are compressed, **not encrypted**. URLs can remain in browser history, clipboard tools, messages, or recipients’ records.
+Save as TXT or read-only Unicode HTML; Ctrl/Cmd+S exports that read-only HTML. Download Standalone HTML embeds the complete interactive app and workspace, preserving encryption. User HTML is never executed. Ordinary unprotected URLs are compressed, **not encrypted**. URLs can remain in browser history, clipboard tools, messages, or recipients’ records.
 
 ## HashVault
 
@@ -29,16 +29,16 @@ Use a strong passphrase: it cannot be recovered. Encryption cannot erase previou
 
 ## Wire Format and Compatibility
 
-New plaintext documents use exact UTF-8 JSON `{v:2,type:"note"|"diff"|"calc"|"board",mode:"edit"|"view",theme:"crimson"|"gruvbox"|"paper",enc:false,data:string}`, raw deflate, and unpadded URL-safe Base64 in the fragment. No separate hidden drafts or calculator output caches are serialized.
+Single-note documents use UTF-8 JSON `{v:2,type,mode:"edit"|"view",theme:"crimson"|"gruvbox"|"paper",enc:false,data:string}`, raw deflate, and unpadded URL-safe Base64. `type` is one of the twelve views in the toolkit guide. Bundles use `{v:3,type:"workspace",mode,theme,enc:false,data:{id,active,notes:[{id,title,type,data}]}}`; `active` is a zero-based index. No derived results are serialized. Current HashPad reads older v1/v2 links; older versions cannot read new types or bundles.
 
-Vault links use `#vault1.` followed by compressed JSON with the same metadata, `enc:true`, and `data:{salt,iv,ciphertext}`. Binary fields are unpadded base64url. AAD is UTF-8 `JSON.stringify(['HashVault',2,type,mode,theme,'PBKDF2-SHA256',600000,'AES-GCM-256',128])`. Authenticated inner metadata must match the outer wrapper.
+Vault links use `#vault1.` followed by compressed JSON with the same metadata, `enc:true`, and `data:{salt,iv,ciphertext}`. Binary fields are unpadded base64url. AAD is UTF-8 `JSON.stringify(['HashVault',v,type,mode,theme,'PBKDF2-SHA256',600000,'AES-GCM-256',128])`. Version 2 retains original AAD; version 3 encrypts the complete bundle. Authenticated inner metadata must match the outer wrapper.
 
 Existing v1 textarea envelopes, compressed text/NUL/style, literal JSON notes, and raw fragment text import into Note. Imported styles pass a presentation-only CSS allowlist; resource-loading declarations are excluded. The exact v2 format persists text/theme, not legacy custom inline CSS. Nonversioned malformed compression falls back to safe raw text; recognized invalid/encrypted versioned data does not silently become a note. Encoded inputs are limited to 2,000,000 characters; ordinary documents/inner plaintext to 4 MB; encrypted outer JSON to 6 MB, all with bounded processing.
 
 ## Runtime, Offline, and Modules
 
-The browser must support native raw-deflate CompressionStream/DecompressionStream. Classic scripts and relative paths support direct `file://` opening without a module server. Service workers require HTTPS or localhost and are skipped on disk. After a successful hosted visit, the public shell is cached for offline use under the app scope; cache cleanup preserves unrelated/nested app caches. No note, key, or passphrase is written to localStorage, sessionStorage, IndexedDB, or shell caches.
+The browser must support native raw-deflate CompressionStream/DecompressionStream. Classic scripts and relative paths support direct `file://` opening without a module server. Service workers require HTTPS or localhost and are skipped on disk and in standalone exports. Hosted visits cache the public shell offline; cleanup preserves unrelated/nested app caches. Only explicitly saved snapshots persist documents in IndexedDB. Command favorites store command names in localStorage. Keys and passphrases are never persisted. Storage and camera availability vary by browser/context; failures preserve source.
 
-There is no runtime build step. Deploy only the public staged allowlist, not tests or development dependencies. Test tooling is dev-only. See [module APIs and consumption example](docs/modules-api.md), [design](docs/modules-design.md), `package.json`, and `tests/` for reproducible checks and their limits.
+There is no runtime build step. After source edits, run `node scripts/build-standalone.cjs` then `node tests/stage-site.cjs`; `npm test` runs both automatically. Deploy only the public staged allowlist. Test tooling is dev-only. See [module APIs](docs/modules-api.md), [expansion contract](docs/expanded-toolkit.md), `package.json`, and `tests/` for checks and limits. Desktop wrapper, browser clipper and AI workflow handoff remain deferred.
 
 Deployment requires the owner’s configured Cloudflare account ID and scoped Pages Edit token in GitHub Secrets. The Actions helper verifies `textarea-my` with production branch `main`, creates it only after the exact project-not-found response, and fails safely on other errors without logging credentials or API response bodies.

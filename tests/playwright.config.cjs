@@ -8,7 +8,7 @@ module.exports = defineConfig({
   workers: process.env.CI ? 2 : 3,
   reporter: 'list',
   use: {
-    baseURL: 'http://127.0.0.1:4173/textarea/',
+    baseURL: 'http://127.0.0.1:4187/textarea/',
     browserName: 'chromium',
     headless: true,
     trace: 'retain-on-failure',

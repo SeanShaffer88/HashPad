@@ -13,5 +13,5 @@ const server = http.createServer(async (request, response) => {
     const body = await fs.readFile(file)
     response.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' }).end(body)
   } catch { response.writeHead(404).end() }
-}).listen(4173, '127.0.0.1')
+}).listen(4187, '127.0.0.1')
 module.exports = server
