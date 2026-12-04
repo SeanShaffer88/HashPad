@@ -348,7 +348,7 @@
       root.append(status, highlight, groups, preview)
       let generation = 0,
         timer
-      async function run() {
+      async function run(persist = false) {
         const version = ++generation
         const data = {
           pattern: pattern.value,
@@ -360,7 +360,7 @@
         try {
           expected = HashTools.json(tests.value)
           if (!Array.isArray(expected)) throw Error('Expected a JSON array.')
-          if (!view)
+          if (!view && persist)
             update(
               '# regex: ' +
                 JSON.stringify({
@@ -394,7 +394,7 @@
       for (const f of [pattern, flags, replace, input, tests])
         f.oninput = () => {
           clearTimeout(timer)
-          timer = setTimeout(run, 300)
+          timer = setTimeout(() => run(true), 300)
         }
       cleanup = () => {
         generation++

@@ -515,7 +515,7 @@
     return fullURL(hash)
   }
   function fullURL(hash) {
-    const base=globalThis.HashPadHost?.shareBaseURL
+    const base = globalThis.HashPadHost?.shareBaseURL
     const url = new URL(base ? HashWorkflow.shareBase(base) : location.href)
     url.hash = hash
     return url.href
@@ -1036,7 +1036,8 @@
     if (event.persisted && protection !== 'plain') load()
   })
   if (
-    !globalThis.HashStandaloneExport && !globalThis.HashPadHost?.desktop &&
+    !globalThis.HashStandaloneExport &&
+    !globalThis.HashPadHost?.desktop &&
     'serviceWorker' in navigator &&
     ['http:', 'https:'].includes(location.protocol)
   )
@@ -1074,5 +1075,16 @@
     commit,
     undo
   })
+  if (globalThis.HashPadHost?.desktop)
+    Object.defineProperty(globalThis, 'HashPadDesktopHasWork', {
+      value: () =>
+        Boolean(
+          busy ||
+            protection !== 'plain' ||
+            state?.data ||
+            bundle?.notes.length > 1 ||
+            bundle?.notes.some((note) => note.data)
+        )
+    })
   load()
 })()

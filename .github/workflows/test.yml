@@ -42,5 +42,5 @@ jobs:
         run: ./desktop/Package.ps1 -Executable desktop/out/Release/HashPadDesktop.exe -SitePath dist -SdkPath "$env:RUNNER_TEMP/HashPad-sdk" -Destination "$env:RUNNER_TEMP/HashPad-Desktop"
       - uses: actions/upload-artifact@v4
         with:
-          name: HashPad-Desktop-alpha-win-x64
+          name: HashPad-Desktop-0.1.0-beta.1-win-x64
           path: ${{ runner.temp }}/HashPad-Desktop

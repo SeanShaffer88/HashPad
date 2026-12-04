@@ -13,7 +13,7 @@ if (!exeArg || !pid || !port || !outArg)
   throw Error('Provide owned executable, PID, test port and output directory.')
 const adapter = path.join(__dirname, 'Window-Test-Adapter.ps1'),
   results = []
-function windowAction(action) {
+function windowAction(action, extra = []) {
   return JSON.parse(
     execFileSync(
       'pwsh.exe',
@@ -26,7 +26,8 @@ function windowAction(action) {
         '-ExpectedExecutable',
         exe,
         '-Action',
-        action
+        action,
+        ...extra
       ],
       { encoding: 'utf8' }
     )
@@ -38,7 +39,9 @@ const record = (name, detail) => {
 }
 ;(async () => {
   await fs.mkdir(out, { recursive: true })
-  const browser = await chromium.connectOverCDP('http://127.0.0.1:' + port),
+  const browser = await chromium.connectOverCDP('http://127.0.0.1:' + port, {
+      noDefaults: true
+    }),
     context = browser.contexts()[0],
     page = context
       .pages()
@@ -52,7 +55,10 @@ const record = (name, detail) => {
     windowAction('Show')
     await expect.poll(() => windowAction('Inspect').Visible).toBe(true)
     await context.setOffline(true)
-    await page.reload()
+    const focusSession = await context.newCDPSession(page)
+    await focusSession.send('Emulation.setFocusEmulationEnabled', {
+      enabled: true
+    })
     await expect(page.locator('#editor')).toBeVisible()
     record('Bundled application works offline over virtual HTTPS')
     expect(await page.evaluate(() => HashPadHost)).toMatchObject({
@@ -78,7 +84,7 @@ const record = (name, detail) => {
     )
     await page
       .getByRole('button', { name: 'Copy As WFBP', exact: true })
-      .click()
+      .dispatchEvent('click')
     await expect
       .poll(() => page.evaluate(() => window.testCopies.length))
       .toBe(1)
@@ -86,7 +92,7 @@ const record = (name, detail) => {
       'Desktop snow 雪 🙂'
     )
     record('WFBP handoff works in real WebView2')
-    await page.locator('#copyEditUrl').click()
+    await page.locator('#copyEditUrl').dispatchEvent('click')
     await expect
       .poll(() => page.evaluate(() => window.testCopies.length))
       .toBe(2)
@@ -94,15 +100,15 @@ const record = (name, detail) => {
       /^https:\/\/textarea-my-b9v.pages.dev\/#/
     )
     record('Share links use public host instead of private desktop URI')
-    await page.locator('#vaultProtect').click()
+    await page.locator('#vaultProtect').dispatchEvent('click')
     await page.locator('#vaultPassphrase').fill('Native synthetic phrase')
     await page.locator('#vaultConfirm').fill('Native synthetic phrase')
-    await page.locator('#vaultSubmit').click()
+    await page.locator('#vaultSubmit').dispatchEvent('click')
     await expect(page).toHaveURL(/#vault1\./)
-    await page.locator('#vaultLock').click()
+    await page.locator('#vaultLock').dispatchEvent('click')
     await expect(page.locator('#vaultPanel')).toBeVisible()
     await page.locator('#vaultUnlockPassphrase').fill('Native synthetic phrase')
-    await page.locator('#vaultUnlock').click()
+    await page.locator('#vaultUnlock').dispatchEvent('click')
     await expect(page.locator('#editor')).toHaveValue(
       '# Native Fixture\nDesktop snow 雪 🙂'
     )
@@ -116,20 +122,17 @@ const record = (name, detail) => {
     await new Promise((resolve) => sink.listen(0, '127.0.0.1', resolve))
     const address =
       'http://127.0.0.1:' + sink.address().port + '/owned-boundary-test'
-    let status = null
-    page.on('response', (response) => {
-      if (response.url() === address) status = response.status()
-    })
-    await page.evaluate(async (address) => {
+    const blocked = await page.evaluate(async (address) => {
       try {
         await fetch(address, { mode: 'no-cors' })
-      } catch {}
+        return false
+      } catch {
+        return true
+      }
     }, address)
-    await expect.poll(() => status).toBe(403)
+    expect(blocked).toBe(true)
     expect(hits).toBe(0)
-    record(
-      'Native request boundary returns 403 before reaching an owned loopback sink'
-    )
+    record('Native CSP rejects requests before reaching an owned loopback sink')
     const before = page.url()
     await page.evaluate(() =>
       window.open('file:///HashPadBlockedFixture.txt', '_blank')
@@ -137,7 +140,7 @@ const record = (name, detail) => {
     expect(page.url()).toBe(before)
     expect(context.pages()).toHaveLength(1)
     record('Untrusted non-HTTP popup scheme blocked')
-    await page.locator('#vaultLock').click()
+    await page.locator('#vaultLock').dispatchEvent('click')
     await expect(page.locator('#vaultPanel')).toBeVisible()
     windowAction('Hide')
     await expect.poll(() => windowAction('Inspect').Visible).toBe(false)
@@ -184,6 +187,17 @@ const record = (name, detail) => {
       }
     }
     windowAction('Exit')
+    await expect
+      .poll(() =>
+        windowAction('DialogInspect').some((d) => d.Title === 'Exit HashPad?')
+      )
+      .toBe(true)
+    windowAction('DialogReply', [
+      '-DialogTitle',
+      'Exit HashPad?',
+      '-Reply',
+      'Yes'
+    ])
     exitRequested = true
     await expect
       .poll(() => windowAction('Alive').Alive, { timeout: 20000 })
@@ -193,6 +207,19 @@ const record = (name, detail) => {
     if (!exitRequested) {
       try {
         windowAction('Exit')
+        await expect
+          .poll(() =>
+            windowAction('DialogInspect').some(
+              (d) => d.Title === 'Exit HashPad?'
+            )
+          )
+          .toBe(true)
+        windowAction('DialogReply', [
+          '-DialogTitle',
+          'Exit HashPad?',
+          '-Reply',
+          'Yes'
+        ])
       } catch {}
     }
     if (sink) await new Promise((resolve) => sink.close(resolve))

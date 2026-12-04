@@ -69,6 +69,31 @@ async function clipboard(page, fail = false) {
     })
   }, fail)
 }
+
+test('opening Regex does not rewrite raw notes or existing header formatting', async ({
+  page
+}) => {
+  await clipboard(page)
+  for (const source of [
+    '# Raw note 雪\nKeep exact text 🙂',
+    '# regex: { "pattern": "a", "flags": "g" }\na a'
+  ]) {
+    await open(page, 'note', source)
+    await drawer(page)
+    await page.getByLabel('Canvas View').selectOption('regex')
+    await expect(page.getByLabel('Test Text', { exact: true })).toBeVisible()
+    await page.getByLabel('Canvas View').selectOption('note')
+    await expect(page.locator('#editor')).toHaveValue(source)
+    const before = await page.evaluate(() => window.writes.length)
+    await page.locator('#copyEditUrl').click()
+    await expect
+      .poll(() => page.evaluate(() => window.writes.length))
+      .toBe(before + 1)
+    expect(decode(await page.evaluate(() => window.writes.at(-1))).data).toBe(
+      source
+    )
+  }
+})
 test('text tools preserve CSV quotes, Unicode encodings, JSON pointers and recipes', () => {
   const source = 'Name,Text\r\n"A,B","one\nline"\r\nC,"two ""quotes"""'
   const rows = Tools.csv(source)
@@ -633,7 +658,9 @@ test('protected standalone exports and re-exports never embed decrypted note tex
   await expect(reopened.locator('#vaultPanel')).toBeVisible()
   await reopened.locator('#vaultUnlockPassphrase').fill('export fixture')
   await reopened.locator('#vaultUnlock').click()
-  await expect(reopened.locator('#editor')).toHaveValue('Synthetic private key fixture')
+  await expect(reopened.locator('#editor')).toHaveValue(
+    'Synthetic private key fixture'
+  )
   await reopened.close()
   await local.close()
 })

@@ -1,33 +1,35 @@
 # Portable Desktop Download
 
-[Download HashPad Desktop For Windows x64](https://github.com/SeanShaffer88/textarea/raw/refs/heads/master/desktop/downloads/HashPad-Desktop-alpha-win-x64.zip).
+[Download HashPad Desktop 0.1.0-beta.1 For Windows x64](https://github.com/SeanShaffer88/textarea/raw/refs/heads/master/desktop/downloads/HashPad-Desktop-0.1.0-beta.1-win-x64.zip).
 
-This is the tested, unsigned **0.1.0 alpha** package. Extract the entire ZIP into
-a writable folder and run `HashPadDesktop.exe`. Installed Microsoft Edge WebView2
-Runtime is required. Keep the bundled `app` folder and notices beside the executable.
-See the [desktop guide](../README.md) for tray behavior, storage and privacy.
+Extract the entire ZIP into a writable folder and run `HashPadDesktop.exe`.
+Installed Microsoft Edge WebView2 Runtime is required. Keep the bundled `app`
+folder and notices beside the executable. This is an **unsigned beta candidate**;
+see the [desktop guide](../README.md) and [qualification report](../../docs/desktop-beta-verification.md).
 
-The package contains 35 files, including the offline app and required license
-notices. It excludes user profiles and notes. Its source is commit
-[`8354138512fb2983c3e3c980aef6e45b4f3c8d7e`](https://github.com/SeanShaffer88/textarea/commit/8354138512fb2983c3e3c980aef6e45b4f3c8d7e).
-Later repository documentation may change independently of this fixed package.
+The ZIP contains 35 files, including the offline app and license notices. It
+excludes user profiles and notes. Its source is commit
+[`3a9b032bbbba59378013d25f56f97d8dab6baca9`](https://github.com/SeanShaffer88/textarea/commit/3a9b032bbbba59378013d25f56f97d8dab6baca9).
+Later repository documentation can change independently of this fixed package.
 
-ZIP size: 454,785 bytes. SHA256:
+ZIP size: **467,389 bytes**. SHA256:
 
 ```text
-12e8abb1df43f9dd3c48bebeba1c70687541c41d7e9baa268483279fc63d9d92
+71d403481ff66d8f3a9bf0ab3f19d23fa4f62b31b04ac313ce9432c9aaa7fdde
 ```
 
 Verify with PowerShell:
 
 ```powershell
-Get-FileHash ./HashPad-Desktop-alpha-win-x64.zip -Algorithm SHA256
+Get-FileHash ./HashPad-Desktop-0.1.0-beta.1-win-x64.zip -Algorithm SHA256
 ```
 
-The executable is 372,736 bytes, SHA256
-`3dc7f117e2d064c4b456f0868fef3bf7c6ea134267c928bb1ccbeb7de4034f0b`.
-The machine-readable [provenance](provenance.json) and [checksum file](SHA256SUMS.txt)
-bind this download to its source and verification scope. Read the
-[verification limits](../../docs/workflow-verification.md) before relying on broader
-platform compatibility. This repository download is not a signed installer or a
-published GitHub release.
+The executable is 409,600 bytes, SHA256
+`ec1d659b5d647083da50653ed13156a6e35b6172bef58bc44cebda20539e68b6`.
+The [provenance](provenance.json) and [checksum file](SHA256SUMS.txt) bind this
+download to its exact source and verification scope. This is a repository download,
+not a signed installer or a published GitHub release.
+
+The previous [alpha archive](HashPad-Desktop-alpha-win-x64.zip) remains available
+for historical comparison, with its original [provenance](provenance-alpha.json).
+Use the beta candidate for testing the fixes described in the qualification report.
