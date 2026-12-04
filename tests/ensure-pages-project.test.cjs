@@ -7,7 +7,7 @@ const accountId = '1234567890abcdef1234567890abcdef'
 const token = 'SYNTHETIC-ONLY-NOT-A-REAL-TOKEN'
 const origin = `https://api.cloudflare.com/client/v4/accounts/${accountId}/pages/projects`
 const message = 'Could not ensure Cloudflare Pages project.'
-const existing = (overrides = {}, status = 200) => new Response(JSON.stringify({ success: true, result: { name: 'textarea-my', production_branch: 'main', ...overrides } }), { status })
+const existing = (overrides = {}, status = 200) => new Response(JSON.stringify({ success: true, result: { name: 'hashpad', production_branch: 'main', ...overrides } }), { status })
 const missing = () => new Response(JSON.stringify({ success: false, errors: [{ code: 8000007, message: 'Missing synthetic project' }] }), { status: 404 })
 const failure = (status, code = 10000) => new Response(JSON.stringify({ success: false, errors: [{ code, message: `Private upstream detail ${token} ${accountId}` }] }), { status })
 function sequence(responses) {
@@ -30,7 +30,7 @@ async function rejectsGeneric(operation) {
 }
 
 test('import is inert and exposes fixed target constants', () => {
-  assert.equal(PROJECT_NAME, 'textarea-my')
+  assert.equal(PROJECT_NAME, 'hashpad')
   assert.equal(PRODUCTION_BRANCH, 'main')
   const helper = path.resolve(__dirname, '../scripts/ensure-pages-project.cjs')
   const code = `globalThis.fetch=()=>{throw new Error('Unexpected network')};require(${JSON.stringify(helper)});`
@@ -45,11 +45,34 @@ test('existing exact project needs one bounded, nonredirecting account-scoped GE
   assert.equal(await ensurePagesProject({ accountId, token, fetchImpl: mock.fetchImpl }), 'existing')
   assert.equal(mock.calls.length, 1)
   const { url, options } = mock.calls[0]
-  assert.equal(url, origin + '/textarea-my')
+  assert.equal(url, origin + '/hashpad')
   assert.equal(options.method || 'GET', 'GET')
   assert.equal(options.redirect, 'error')
   assert.ok(options.signal instanceof AbortSignal)
   assert.equal(new Headers(options.headers).get('authorization'), 'Bearer ' + token)
+})
+
+test('details reports only validated public HashPad hostnames without changing the default API', async () => {
+  for (const subdomain of ['hashpad.pages.dev', 'hashpad-b9v.pages.dev']) {
+    const mock = sequence([existing({subdomain})])
+    assert.deepEqual(await ensurePagesProject({accountId,token,fetchImpl:mock.fetchImpl,details:true}),{status:'existing',url:'https://'+subdomain+'/'})
+    assert.equal(mock.calls.length,1)
+  }
+})
+
+test('details refuses missing, unrelated or injected hostname metadata without creating another project', async () => {
+  for (const subdomain of [undefined,'other.pages.dev','hashpad.evil.example','https://hashpad.pages.dev','hashpad.pages.dev/path','hashpad.pages.dev\nsecret']) {
+    const mock=sequence([existing({subdomain})])
+    await rejectsGeneric(()=>ensurePagesProject({accountId,token,fetchImpl:mock.fetchImpl,details:true}))
+    assert.equal(mock.calls.length,1)
+  }
+})
+
+test('details preserves create and conflict-recheck safety while reporting the assigned hostname', async () => {
+  for (const [responses,status] of [[ [missing(),existing({subdomain:'hashpad-test.pages.dev'},201)],'created'],[ [missing(),failure(409),existing({subdomain:'hashpad-test.pages.dev'})],'existing']]) {
+    const mock=sequence(responses)
+    assert.deepEqual(await ensurePagesProject({accountId,token,fetchImpl:mock.fetchImpl,details:true}),{status,url:'https://hashpad-test.pages.dev/'})
+  }
 })
 
 test('only authoritative missing project creates the exact fixed name and branch', async () => {
@@ -57,7 +80,7 @@ test('only authoritative missing project creates the exact fixed name and branch
   assert.equal(await ensurePagesProject({ accountId, token, fetchImpl: mock.fetchImpl }), 'created')
   assert.deepEqual(mock.calls.map(call => call.options.method || 'GET'), ['GET', 'POST'])
   assert.equal(mock.calls[1].url, origin)
-  assert.deepEqual(JSON.parse(mock.calls[1].options.body), { name: 'textarea-my', production_branch: 'main' })
+  assert.deepEqual(JSON.parse(mock.calls[1].options.body), { name: 'hashpad', production_branch: 'main' })
   assert.match(new Headers(mock.calls[1].options.headers).get('content-type'), /application\/json/)
   assert.equal(mock.calls[1].options.redirect, 'error')
 })
@@ -87,7 +110,7 @@ test('only POST HTTP 409 allows one exact-target race recheck', async () => {
   const mock = sequence([missing(), failure(409), existing()])
   assert.equal(await ensurePagesProject({ accountId, token, fetchImpl: mock.fetchImpl }), 'existing')
   assert.equal(mock.calls.length, 3)
-  assert.equal(mock.calls[2].url, origin + '/textarea-my')
+  assert.equal(mock.calls[2].url, origin + '/hashpad')
   assert.equal(mock.calls[2].options.method || 'GET', 'GET')
 })
 
