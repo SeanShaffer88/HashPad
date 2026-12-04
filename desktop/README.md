@@ -6,6 +6,10 @@ uses Win32 and the installed Microsoft Edge WebView2 Runtime; no Electron, Node,
 automatically installed. The Windows native host is alpha; no signing or release
 certification is claimed.
 
+[Download Windows x64 ZIP](https://github.com/SeanShaffer88/textarea/raw/refs/heads/master/desktop/downloads/HashPad-Desktop-alpha-win-x64.zip)
+or check the [package checksum and source revision](downloads/README.md).
+Extract the entire ZIP into a writable folder, then open `HashPadDesktop.exe`.
+
 ## Use
 
 Keep `HashPadDesktop.exe` beside its `app` folder and notices. Open it to show
