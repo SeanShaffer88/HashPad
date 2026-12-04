@@ -78,7 +78,8 @@ async function compress(text) {
   return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 }
 
-async function decompress(hash) {
+async function decompress(hash, maxBytes = 4000000) {
+  if (![4000000, 6000000].includes(maxBytes)) throw new Error('Unsupported document limit.')
   if (hash.length > 2_000_000 || !/^[A-Za-z0-9_-]*={0,2}$/.test(hash)) throw new Error('Invalid or oversized share link.')
   const binary = atob(hash.replace(/-/g, '+').replace(/_/g, '/'))
   const bytes = Uint8Array.from(binary, char => char.charCodeAt(0))
@@ -90,7 +91,7 @@ async function decompress(hash) {
       const {value, done} = await reader.read()
       if (done) break
       length += value.length
-      if (length > 4_000_000) { await reader.cancel(); throw new Error('Share link exceeds the 4 MB document limit.') }
+      if (length > maxBytes) { await reader.cancel(); throw new Error('Share link exceeds the document limit.') }
       chunks.push(value)
     }
   } finally { reader.releaseLock() }

@@ -3,7 +3,7 @@ const fs = require('node:fs/promises')
 const path = require('node:path')
 const root = path.resolve(__dirname, '..')
 const destination = path.resolve(root, 'dist')
-const assets = ['index.html', 'scratchpad.js', 'app.js', 'scratchpad.css', 'sw.js', 'manifest.json', 'favicon.ico', 'icon.png', '404.html', 'LICENSE']
+const assets = ['index.html', 'scratchpad.js', 'workspace.js', 'vault.js', 'diff.js', 'calc.js', 'board.js', 'modules-ui.js', 'app.js', 'scratchpad.css', 'modules.css', 'sw.js', 'manifest.json', 'favicon.ico', 'icon.png', '404.html', 'LICENSE']
 async function stage() {
   if (destination !== path.join(root, 'dist')) throw new Error('Unexpected staging directory')
   const existing = await fs.lstat(destination).catch(error => { if (error.code === 'ENOENT') return null; throw error })

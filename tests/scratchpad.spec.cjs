@@ -3,6 +3,7 @@ const { deflateRawSync, inflateRawSync } = require('node:zlib')
 const path = require('node:path')
 const { pathToFileURL } = require('node:url')
 const fs = require('node:fs/promises')
+const screenshotPrefix = process.env.SCREENSHOT_PREFIX || 'textarea'
 
 const hash = text => deflateRawSync(Buffer.from(text)).toString('base64url')
 const wire = url => JSON.parse(inflateRawSync(Buffer.from(new URL(url).hash.slice(1), 'base64url')).toString())
@@ -34,14 +35,14 @@ test('legacy hashes preserve Unicode, literal JSON and inline style', async ({ p
   await expect(page.locator('#editor')).toHaveValue('{"text":"a JSON snippet, not a document"}')
 })
 
-test('primary WFBP payload imports, saves and reloads without padding', async ({ page }) => {
+test('legacy v1 payload imports, saves as compact v2, and reloads without padding', async ({ page }) => {
   await ready(page, payload('# Draft\n雪', { theme: 'paper' }))
   await expect(page.locator('#editor')).toHaveValue('# Draft\n雪')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'paper')
   await page.locator('#editor').fill('# Updated\nLatest 🧪')
-  await expect.poll(() => { try { return wire(page.url()).text } catch { return null } }).toBe('# Updated\nLatest 🧪')
+  await expect.poll(() => { try { return wire(page.url()).data } catch { return null } }).toBe('# Updated\nLatest 🧪')
   expect(new URL(page.url()).hash).not.toMatch(/=/)
-  expect(wire(page.url())).toMatchObject({ v: 1, mode: 'edit', theme: 'paper', text: '# Updated\nLatest 🧪' })
+  expect(wire(page.url())).toEqual({ v: 2, type: 'note', mode: 'edit', theme: 'paper', enc: false, data: '# Updated\nLatest 🧪' })
   await page.reload()
   await expect(page.locator('#editor')).toHaveValue('# Updated\nLatest 🧪')
 })
@@ -73,7 +74,7 @@ test('templates append and themes persist through clean-copy and immediate share
   await page.locator('#copyEditUrl').click()
   await expect.poll(() => page.evaluate(() => window.copied.length)).toBeGreaterThan(0)
   const copied = await page.evaluate(() => window.copied.at(-1))
-  expect(wire(copied)).toMatchObject({ text: '# Fresh\nImmediately shared', theme: 'gruvbox', mode: 'edit' })
+  expect(wire(copied)).toMatchObject({ data: '# Fresh\nImmediately shared', theme: 'gruvbox', mode: 'edit', enc: false })
   await page.locator('#copyCleanText').click()
   await expect.poll(() => page.evaluate(() => window.copied.at(-1))).toBe('# Fresh\nImmediately shared')
 })
@@ -90,7 +91,7 @@ test('view links block edits and transforms until Clone & Edit', async ({ page }
   await expect(page.locator('#viewer a')).toHaveAttribute('rel', /noopener/)
   if (process.env.SCREENSHOT_DIR) {
     await page.setViewportSize({ width: 320, height: 900 })
-    await page.screenshot({ path: path.join(process.env.SCREENSHOT_DIR, 'textarea-view-320.png'), fullPage: true })
+    await page.screenshot({ path: path.join(process.env.SCREENSHOT_DIR, screenshotPrefix + '-view-320.png'), fullPage: true })
     await page.setViewportSize({ width: 1280, height: 900 })
   }
   await page.keyboard.press('Control+z')
@@ -117,7 +118,7 @@ test('read-only copy preserves current source and clipboard failure is reported'
   await page.locator('#copyViewUrl').click()
   await expect.poll(() => page.evaluate(() => window.copied.length)).toBe(1)
   const copied = await page.evaluate(() => window.copied[0])
-  expect(wire(copied)).toMatchObject({ text: 'Newest before debounce', mode: 'view' })
+  expect(wire(copied)).toMatchObject({ data: 'Newest before debounce', mode: 'view', enc: false })
   await page.goto(copied)
   await expect(page.locator('#viewer')).toHaveText('Newest before debounce')
   await clipboard(page, true)
@@ -196,11 +197,11 @@ for (const width of [320, 768, 1024, 1440]) {
     expect(remote).toEqual([])
     if (process.env.SCREENSHOT_DIR) {
       await fs.mkdir(process.env.SCREENSHOT_DIR, { recursive: true })
-      await page.screenshot({ path: path.join(process.env.SCREENSHOT_DIR, `textarea-${width}.png`), fullPage: true })
+      await page.screenshot({ path: path.join(process.env.SCREENSHOT_DIR, `${screenshotPrefix}-${width}.png`), fullPage: true })
     }
     await page.keyboard.press('Escape')
     await expect(page.locator('#drawerToggle')).toHaveAttribute('aria-expanded', 'false')
-    if (process.env.SCREENSHOT_DIR && width === 320) await page.screenshot({ path: path.join(process.env.SCREENSHOT_DIR, 'textarea-edit-320.png'), fullPage: true })
+    if (process.env.SCREENSHOT_DIR && width === 320) await page.screenshot({ path: path.join(process.env.SCREENSHOT_DIR, screenshotPrefix + '-edit-320.png'), fullPage: true })
   })
 }
 
