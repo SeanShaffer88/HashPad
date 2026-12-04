@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "checks": [
+    {"id":"native-window","selector":{"controlType":"Window","name":"HashPad — Stateless URL Scratchpad"},"enabled":true,"patterns":["Window","Transform"]}
+  ]
+}

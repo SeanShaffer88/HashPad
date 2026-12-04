@@ -1,12 +1,13 @@
-# HashPad Desktop (Alpha)
+# HashPad Desktop (Beta Candidate)
 
 A native Windows x64 tray host for the complete offline HashPad app. The executable
 uses Win32 and the installed Microsoft Edge WebView2 Runtime; no Electron, Node,
 .NET runtime or browser engine is bundled. WebView2 Runtime is required and is not
-automatically installed. The Windows native host is alpha; no signing or release
-certification is claimed.
+automatically installed. Version **0.1.0-beta.1** is an unsigned beta candidate,
+qualified on Windows x64 with WebView2 158.0.4370.45. See the
+[beta verification report](../docs/desktop-beta-verification.md) for scope and limits.
 
-[Download Windows x64 ZIP](https://github.com/SeanShaffer88/textarea/raw/refs/heads/master/desktop/downloads/HashPad-Desktop-alpha-win-x64.zip)
+[Download Windows x64 Beta ZIP](https://github.com/SeanShaffer88/textarea/raw/refs/heads/master/desktop/downloads/HashPad-Desktop-0.1.0-beta.1-win-x64.zip)
 or check the [package checksum and source revision](downloads/README.md).
 Extract the entire ZIP into a writable folder, then open `HashPadDesktop.exe`.
 
@@ -18,6 +19,8 @@ memory. Click the tray icon to show it. The tray menu offers Show/Hide, Show Too
 an optional Ctrl+Alt+H shortcut and Exit. The shortcut is off initially and exists
 only while this process runs; collisions produce a message without changing the
 system. Exit closes the window, unregisters the shortcut and removes the tray icon.
+Nonempty sessions require confirmation before Exit; Keep Working is the default.
+If the tray cannot be created, the window stays accessible instead of hiding.
 
 Hiding keeps an unlocked note unlocked. Use **Lock Now** before hiding sensitive
 work. Close-to-tray does not silently save or lock the note.
@@ -26,6 +29,11 @@ Use HashPad's share buttons for public links, Copy As WFBP for an agent blueprin
 and Local Recovery for explicit snapshots or standalone exports. Starting the app
 does not silently restore or persist a plaintext scratchpad. `--tray` starts hidden.
 A second launch of the same portable copy brings the existing window forward.
+
+Browser reload/navigation commands cannot replace the active app. After a renderer
+failure, Retry restores the last sealed URL held in memory; changes after that
+save may be lost. This does not replace explicit snapshots or exports. A forced
+process termination, OS shutdown or power loss can still discard unsaved work.
 
 ## Storage And Privacy
 
@@ -38,7 +46,8 @@ A second launch of the same portable copy brings the existing window forward.
 - No autorun entry, custom protocol, service, scheduled task or global settings
   change is made. The optional hotkey is temporary.
 - Local files use a private virtual HTTPS origin for crypto/clipboard/storage APIs.
-  Share links use the public HashPad origin. Remote resource requests are blocked;
+  Share links use the public HashPad origin. A document CSP blocks outbound fetch,
+  socket and worker connections; the host also filters remote resource requests.
   explicitly clicked HTTP(S) links open in the user's normal browser.
 - The native host exposes no host objects or arbitrary native message bridge.
   Browser password saving/autofill and SmartScreen checks for local content are
@@ -78,6 +87,18 @@ opening a window. `--test-port N` is an explicit developer-only CDP diagnostic m
 bound to localhost with a separate `Data/TestProfile`; it is off by default. Do not
 use diagnostic mode with personal notes. Native lifecycle tests use a disposable
 copy, synthetic data and owned-process window messages.
+
+Qualification commands (use a new disposable package/profile for each run):
+
+```powershell
+node desktop/Test-Beta.cjs C:/Build/HashPad/package/HashPadDesktop.exe C:/Build/HashPad/evidence
+node desktop/Test-Failures.cjs C:/Build/HashPad/package C:/Build/HashPad/fault-copies
+```
+
+The beta test deliberately crashes its own renderer and answers only owned test
+dialogs. It uses CDP with `noDefaults: true` so automation cannot bypass the native
+download picker; focus emulation is enabled explicitly for occluded test windows.
+Never run diagnostic tests against personal notes or a daily-use profile.
 
 Sources: Microsoft's [local-content mapping](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/working-with-local-content),
 [privacy model](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/data-privacy),

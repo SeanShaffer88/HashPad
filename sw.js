@@ -1,6 +1,6 @@
 // Cache only this app's public shell. Document text remains in the URL fragment.
 const CACHE_PREFIX = 'hashpad-' + self.registration.scope + '|'
-const CACHE_NAME = CACHE_PREFIX + '2026-12-04-workflow-v4'
+const CACHE_NAME = CACHE_PREFIX + '2026-12-04-desktop-beta1'
 const ASSETS = ['./', './index.html', './scratchpad.css', './modules.css', './scratchpad.js', './board.js', './diff.js', './calc.js', './workspace.js', './vault.js', './modules-ui.js', './app.js', './workflow.js', './clipper.js', './workflow-ui.js', './hashpad-clipper.user.js', './toolkit.js', './toolkit-ui.js', './extras.js', './toolkit.css', './standalone-shell.js', './vendor/qrcodegen.js', './vendor/jsQR.js', './vendor/jsQR-LICENSE.txt', './manifest.json', './favicon.ico', './icon.png']
 
 self.addEventListener('install', event => {

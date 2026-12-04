@@ -170,6 +170,11 @@ test('desktop adapter creates public share links and skips service-worker regist
   expect(copied).toMatch(/^https:\/\/textarea-my-b9v.pages.dev\/#/)
   expect(wire(copied).data).toBe('Native adapter fixture')
   expect(context.serviceWorkers()).toHaveLength(0)
+  expect(await page.evaluate(() => HashPadDesktopHasWork())).toBe(true)
+  await page.locator('#editor').fill('')
+  expect(await page.evaluate(() => HashPadDesktopHasWork())).toBe(false)
+  await page.getByRole('button', { name: '+ Note', exact: true }).click()
+  expect(await page.evaluate(() => HashPadDesktopHasWork())).toBe(true)
 })
 test('clipper setup provides self-contained bookmarklets and a no-network userscript', async ({
   page
