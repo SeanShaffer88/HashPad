@@ -1,35 +1,20 @@
-const CACHE_NAME = 'textarea-2026-07-18'
-const ASSETS = [
-  '/',
-]
+// Cache only this app's public shell. Document text remains in the URL fragment.
+const CACHE_PREFIX = 'hashpad-' + self.registration.scope + '|'
+const CACHE_NAME = CACHE_PREFIX + '2026-12-03-v1'
+const ASSETS = ['./', './index.html', './scratchpad.css', './scratchpad.js', './app.js', './manifest.json', './favicon.ico', './icon.png']
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS))
-      .then(() => self.skipWaiting())
-  )
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()))
 })
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
-            return caches.delete(cacheName)
-          }
-        })
-      )
-    }).then(() => self.clients.claim())
-  )
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(names => Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME).map(name => caches.delete(name)))).then(() => self.clients.claim()))
 })
-
-self.addEventListener('fetch', (event) => {
-  event.respondWith(
-    caches.match(event.request)
-      .then((response) => {
-        return response || fetch(event.request)
-      })
-  )
+self.addEventListener('fetch', event => {
+  const url = new URL(event.request.url)
+  const allowed = new Set(ASSETS.map(path => new URL(path, self.registration.scope).href))
+  if (event.request.method !== 'GET' || !allowed.has(url.origin + url.pathname)) return
+  event.respondWith(caches.open(CACHE_NAME).then(async cache => {
+    const key = url.origin + url.pathname
+    return await cache.match(key) || fetch(event.request)
+  }))
 })

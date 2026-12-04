@@ -1,34 +1,41 @@
-# [textarea.my](https://textarea.my)
+# HashPad
 
-A _minimalist_ text editor that lives entirely in your browser and stores everything in the URL hash.
+A minimalist, stateless scratchpad based on [antonmedv/textarea](https://github.com/antonmedv/textarea). Your document is compressed into the URL fragment. No account, cloud note, runtime dependency, analytics, or document upload is required.
 
-<p align="center">
-  <a href="https://textarea.my/#VZA9TgMxEIV7n2KkdJZIejoURIGgYaGgnGSHeITXXtmzG0zFAZDSREoTlIZDIHGbXIAcAXsTClrP-_meRyD0IhgIx01S6gJ0w44btBxFDzegmsUHEIMClnuKQE44kE3ADpLvAsyCX0YKgK6GmMVF01NIYtgtikoMwcPdDRiMZqyUEWnj-WTyr3s0gitC6bJbqTM47Dbbn68VaD31TZsfI3unNezf1vBYSge4BUmE-UlANSxZDNT0ZFFoCFlvcsJf9clemVx6JHdeMuws5Yw2FVgsnNm5374fdqvvbK4kWTo5p12e1_ArDYus98_HxmlVQc8Il9Tfe2_zAKVvsabjdf_xWZaU37nGHqt54FZ01vwC">  
-    <img src=".github/textarea-my-screenshot.webp" alt="Screenshot of textarea.my" width="550" height="386">
-  </a>
-</p>
+## Use
 
-## Features
+Open `index.html` directly from disk or serve this directory over HTTP. The browser must support `CompressionStream` and `DecompressionStream` with `deflate-raw`. Open **Tools** or press Ctrl/Cmd+Backslash. Escape closes the drawer and restores focus to its button.
 
-- 🗜️ **Compression** – Your text gets compressed with deflate
-- 🔗 **URL hash** – Share your notes by copying a URL
-- 💕 **Style** – Customize the look with CSS via DevTools
+- **Templates:** append an AI Prompt Blueprint, Bookmark / Link Bundle, Bug / Audit Spec, Project Blueprint, or Snippet / Regex / JSON without replacing existing notes.
+- **Copy Clean Text / Copy Clean Prompt:** copy plain text with surrounding whitespace removed. Code indentation inside the document is preserved.
+- **Links:** use `[Title] - https://example.com` or paste bare HTTP(S) URLs and choose **Format Links**. Read-only view makes HTTP(S) URLs clickable; HTML remains literal text.
+- **Themes:** Crimson, Gruvbox, and Paper are stored with the document in its URL.
+- **Share:** Copy Edit Link or Copy Read-Only View Link includes the latest editor text, even before the autosave delay expires. Clipboard failures offer a manual-copy dialog.
+- **View mode:** hides the native textarea, presents a safe read-only viewer, and disables text transforms/templates. **Clone & Edit** creates an editable history entry; Back returns to view mode. Read-only mode prevents accidental changes; anyone with the URL can create an editable copy.
+- **Quick Transforms:** collapsed by default. Trim, deterministic line sort, dedupe, link formatting, JSON formatting/minification, JSON string escape/unescape, and regex escape apply to the whole document. JSON Unescape requires a quoted JSON string. Invalid JSON leaves text unchanged. Regex Escape quotes metacharacters; it does not execute a regular expression.
+- **Undo:** button or Ctrl/Cmd+Z restores edits and transforms, including Clear Pad. Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y redoes. History holds the latest 200 text snapshots in memory and resets when another URL loads.
+- **Export:** Save as TXT or standalone HTML; Ctrl/Cmd+S exports HTML. HTML export contains safe literal text and theme styling without scripts or external assets.
 
-## Pro tips
+A first line starting with `# ` sets the page title. The drawer shows the total URL character count: below 2,000 green, 2,000–6,000 amber, above 6,000 crimson. These are sharing guidance, not guaranteed browser/service limits. The viewer and drawer remain usable on narrow screens.
 
-- Start your document with `# Title` to set a custom page title
-- Add a `style` attribute to the `<article>` tag via DevTools. It'll be saved in the URL too!
+## URL Format and Compatibility
 
-## Examples
+New links store UTF-8 JSON `{v:1,mode:"edit"|"view",theme:"crimson"|"gruvbox"|"paper",text:string}` compressed with raw deflate and unpadded URL-safe Base64. Imported legacy inline styles use an optional `style` extension. Existing compressed `text` and `text\0style` textarea links still load. The transitional third-NUL metadata format is also accepted. Only recognized versioned JSON envelopes are interpreted; ordinary JSON notes remain literal text. If decompression fails, the raw hash is safely decoded as text in edit mode, including malformed URI escapes.
 
-<!-- - [Crime and Punishment (by Fyodor Dostoevsky)](https://medv.io/goto/crime-and-punishment-by-fyodor-dostoevsky.html) -->
-- [A Markdown Example](https://textarea.my/#Xc9NT8JAEAbg-_6KV7hAQyB86AFCjDdMiAej9y7dobuy7NTdqWKM_e2mhVOP88z3EDvSxoUSe_oij7lSw2HPFq31cdlhX1dX7fP9jfv-oNQLx7P2qHTUZdSVhdBFcKAjR4IL3gXCsa0RcaGcKvVmXULHBQfRLiRk2YG96TqzbILMifauuMYT6GDQNEmiO5HYyHV5XdI00N5DuCSxFKdKPYfbXEOgiz5XntbICw5JcMEWq8UmV-oJ7697JMu1NzgQDAkVQqZbJHUMZOCCMHR75mkNK1Kl9Wx2Gzkt-DyrtNjHz5riz3a-WA6tTlapPM8_kjrWoRDHAZa859EYvwrtr4k9TT2Xo8GuTUzwzdGbu8F4o_7a1n8=)
-- [An Ode to Comic Sans](https://textarea.my/#TVM9j9w2EE3NX_FwaRJAtwe4SHGu7g5I4MII4HNgpByRI4lZiqPMjFbeVPsj0hiI_9z-koCyDV9FznA-33v8EQ8VvyeGC55kzhHPVC2E73eQaj6xYcs-yeogO-Y6duEBo-aKXOHnRUalZcoRg-jchedJuFBkw1o9c-pghblVUSmFE9alC09KNuU6widGT_XvlR0ywFjzAKoJVXQ-hPAoWlFlf5xJ-8KYqBSDKApt6DXzYF14XB1JJBW2DrYwxwn92ve7TZioptuktFUshakLb7xF0dH2JSbGSXLk1qUZsZCZisxYxJz1Plwv_z0yjrmm7nr5jGbSkWFU-JvjVQMAgzIfrpfPIbyf-Ds8rAaLMgwdKP21mrc-WXFkrTukT2X1OOE3UpqlJpR8ZCxMWgzkSLTVQ_iT_QVV2OjU1lsr9WQTpy48Tcw6rKWcsanUsYP52veitZwh9RDa4ptmZ0Of1adEZ0TSZDvoRcxvk4wYypnVWr1V44TKmxV2bz5YHqvBaeGEqCJHTk1CSUTt0OonYds526ZsCysWZfM8ciNtkY31evl3Z6CJyroG3jsu9PGAD3y9fDoxjLliE7WvWL6VeGxSmnluBztrpbZlX2jmFH4VRdQ8syE7Kp9YQUUqI8o8Z_cGzhtHz6S2U7xxHqddVtM6U4WTOYcP2ScQbM6F4RM5ItXr5VPLBKfsnA4hPNQE81xKa7awWjb_KrNlOYNizImrd-GPGkVKY6gXn1jb7GtVHnJtA73jOdf07RtsoiV1TY8qa03ceqgc2brwvk3SEKVSWlwyVP4C-8akIHjmww8BAHqKx3GvcI9Vy093dzOn0yHLHZmx2505qR3GPPz8ek8YpPrtQHMu53vcvJDX2-eb7qXjpkNc1fKJXyRa_ofv8eqX5eMXZ5Qiet-od34d_gc=)
+Decoded documents are limited to 4 MB; encoded hashes to 2,000,000 characters. Asynchronous saves and loads use revision checks so stale compression cannot replace newer text or navigation. The whole document must fit in a URL supported by the browser and the sharing destination. URL fragments are not sent in HTTP requests, but browser history, clipboard recipients, extensions, and anyone receiving the link can read the note. Compression is not encryption.
 
-## Related
+Legacy CSS is restricted to presentation properties such as font, color, padding, and line spacing. Resource-loading CSS, custom properties, and unsupported declarations are excluded from rendering and exports. This preserves common font/color styles while preventing imported styles from making external requests. Textarea inline styling modified through DevTools is not observed; use the built-in theme presets.
 
-- [numbr.dev](https://numbr.dev) – my another website, same as textarea, only support calculations like `1 USD in EUR =`.
+## Offline and Hosting
 
-## License
+All runtime assets use relative paths and classic scripts so direct `file://` use needs no module server. Service-worker installation requires HTTPS or localhost; it is intentionally skipped on disk. Once a hosted copy loads successfully, its shell is cached for offline use under the current app scope. Updates replace this app's own versioned cache without deleting unrelated caches. No document text is stored in Cache Storage.
 
-[MIT](LICENSE)
+The runtime has no build step. Deploy only the public asset allowlist, not development dependencies or tests. Existing deployment uses a staged static directory. Development tools are test-only and are not shipped to the browser.
+
+## Development and Verification
+
+`npm ci` installs test-only dependencies. `npm test` runs the declared checks; see `package.json` and `tests/` for exact scripts. Browser tests use an isolated Playwright browser profile. Run the CI workflow for reproducible validation. Browser automation does not establish full screen-reader accessibility or support in every browser.
+
+## Provenance and License
+
+Original textarea by Anton Medvedev, MIT. This fork retains the original [LICENSE](LICENSE). The HashPad visual reference was supplied by the repository owner. New code uses standard browser APIs; no third-party runtime source is bundled.
