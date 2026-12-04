@@ -7,7 +7,7 @@ Views interpret text; they do not maintain competing hidden documents.
 
 | View | Source And Capabilities |
 | --- | --- |
-| Grid | CSV/TSV/semicolon-delimited text or Markdown pipe tables. Quoted cells, doubled quotes, CRLF and embedded newlines; editable cells, sorting, filtering, sums/averages and row addition. Edits normalize to CSV. Maximum 5,000 rows / 200 columns; first 500 filtered rows displayed. |
+| Grid | CSV/TSV/semicolon-delimited text or Markdown pipe tables. Quoted cells, doubled quotes, CRLF and embedded newlines; editable cells, sorting, filtering, sums/averages and row addition. Edits normalize to CSV. Maximum 5,000 rows / 200 columns; display is capped at 500 filtered rows and 5,000 cells. |
 | Regex | `# regex: {"pattern":"...","flags":"g","replacement":"...","tests":[]}` then text. Match highlights, numbered/named captures, replacement preview and expected-match tests. Disposable worker: 100 ms execution budget after startup; 200k input / 2k pattern / 1,000 match limits. Bounded replacement output. |
 | JSON | Validated source, expandable tree, parse errors and JSON Pointer. Tree display has depth/node limits; source remains intact. |
 | Markdown | Safe subset: headings, lists, fenced code, HTTP(S) links and simple pipe tables. Raw HTML stays literal; images never fetch. Browser print/PDF. |
