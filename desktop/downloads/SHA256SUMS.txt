@@ -1,1 +1,2 @@
+71d403481ff66d8f3a9bf0ab3f19d23fa4f62b31b04ac313ce9432c9aaa7fdde  HashPad-Desktop-0.1.0-beta.1-win-x64.zip
 12e8abb1df43f9dd3c48bebeba1c70687541c41d7e9baa268483279fc63d9d92  HashPad-Desktop-alpha-win-x64.zip

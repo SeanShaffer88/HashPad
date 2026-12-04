@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "8354138512fb2983c3e3c980aef6e45b4f3c8d7e",
+  "version": "0.1.0-alpha",
+  "platform": "windows-x64",
+  "archive": {
+    "name": "HashPad-Desktop-alpha-win-x64.zip",
+    "sizeBytes": 454785,
+    "sha256": "12e8abb1df43f9dd3c48bebeba1c70687541c41d7e9baa268483279fc63d9d92"
+  },
+  "executable": {
+    "name": "HashPadDesktop.exe",
+    "sizeBytes": 372736,
+    "sha256": "3dc7f117e2d064c4b456f0868fef3bf7c6ea134267c928bb1ccbeb7de4034f0b"
+  },
+  "packageFiles": 35,
+  "signed": false,
+  "runtime": "Installed Microsoft Edge WebView2 Runtime",
+  "verification": "../../docs/workflow-verification.md"
+}
