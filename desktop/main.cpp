@@ -177,7 +177,7 @@ class App : public std::enable_shared_from_this<App> {
     if (SUCCEEDED(settings.As(&forms))) { forms->put_IsPasswordAutosaveEnabled(FALSE); forms->put_IsGeneralAutofillEnabled(FALSE); }
     ComPtr<ICoreWebView2Settings8> reputation;
     if (SUCCEEDED(settings.As(&reputation))) reputation->put_IsReputationCheckingRequired(FALSE);
-    Check(web->AddScriptToExecuteOnDocumentCreated(L"Object.defineProperty(globalThis,'HashPadHost',{value:Object.freeze({desktop:true,shareBaseURL:'https://textarea-my-b9v.pages.dev/'}),writable:false,configurable:false});", nullptr));
+    Check(web->AddScriptToExecuteOnDocumentCreated(L"Object.defineProperty(globalThis,'HashPadHost',{value:Object.freeze({desktop:true,shareBaseURL:'https://hashpad-c9l.pages.dev/'}),writable:false,configurable:false});", nullptr));
     ComPtr<ICoreWebView2_22> resources;
     if (SUCCEEDED(web.As(&resources))) Check(resources->AddWebResourceRequestedFilterWithRequestSourceKinds(L"*", COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL, COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_ALL));
     else Check(web->AddWebResourceRequestedFilter(L"*", COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL));

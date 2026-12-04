@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         HashPad Clipper
 // @namespace    https://github.com/SeanShaffer88/textarea
-// @version      1.0.0
+// @version      1.0.1
 // @description  Clip selected text or selected links to HashPad on demand.
 // @match        https://*/*
 // @match        http://*/*
@@ -13,7 +13,7 @@
 // ==/UserScript==
 
 (() => {
-  const target="https://textarea-my-b9v.pages.dev/";
+  const target="https://hashpad-c9l.pages.dev/";
   const capture=async function capture(kind, target, privilegedOpen) {
     const destination = new URL(target)
     if (

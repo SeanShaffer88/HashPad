@@ -159,7 +159,7 @@ test('desktop adapter creates public share links and skips service-worker regist
   await page.addInitScript(() => {
     globalThis.HashPadHost = {
       desktop: true,
-      shareBaseURL: 'https://textarea-my-b9v.pages.dev/'
+      shareBaseURL: 'https://hashpad-c9l.pages.dev/'
     }
   })
   await open(page, 'Native adapter fixture')
@@ -167,7 +167,7 @@ test('desktop adapter creates public share links and skips service-worker regist
   await page.locator('#copyEditUrl').click()
   await expect.poll(() => page.evaluate(() => window.copies.length)).toBe(1)
   const copied = await page.evaluate(() => window.copies[0])
-  expect(copied).toMatch(/^https:\/\/textarea-my-b9v.pages.dev\/#/)
+  expect(copied).toMatch(/^https:\/\/hashpad-c9l.pages.dev\/#/)
   expect(wire(copied).data).toBe('Native adapter fixture')
   expect(context.serviceWorkers()).toHaveLength(0)
   expect(await page.evaluate(() => HashPadDesktopHasWork())).toBe(true)

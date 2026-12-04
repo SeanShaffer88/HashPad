@@ -63,7 +63,7 @@ const record = (name, detail) => {
     record('Bundled application works offline over virtual HTTPS')
     expect(await page.evaluate(() => HashPadHost)).toMatchObject({
       desktop: true,
-      shareBaseURL: 'https://textarea-my-b9v.pages.dev/'
+      shareBaseURL: 'https://hashpad-c9l.pages.dev/'
     })
     record('Desktop adapter is present with public share base')
     await page.evaluate(() => {
@@ -97,7 +97,7 @@ const record = (name, detail) => {
       .poll(() => page.evaluate(() => window.testCopies.length))
       .toBe(2)
     expect(await page.evaluate(() => window.testCopies[1])).toMatch(
-      /^https:\/\/textarea-my-b9v.pages.dev\/#/
+      /^https:\/\/hashpad-c9l.pages.dev\/#/
     )
     record('Share links use public host instead of private desktop URI')
     await page.locator('#vaultProtect').dispatchEvent('click')

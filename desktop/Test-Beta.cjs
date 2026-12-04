@@ -187,7 +187,7 @@ async function exit() {
       .poll(() => page.evaluate(() => window.testCopies.length))
       .toBe(1)
     expect(await page.evaluate(() => window.testCopies[0])).toMatch(
-      /^https:\/\/textarea-my-b9v.pages.dev\/#/
+      /^https:\/\/hashpad-c9l.pages.dev\/#/
     )
     await page
       .getByRole('button', { name: 'Copy As WFBP', exact: true })
