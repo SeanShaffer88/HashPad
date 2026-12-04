@@ -19,6 +19,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test tests/ensure-pages-project.test.cjs
       - run: node node_modules/@playwright/test/cli.js install --with-deps chromium
       - run: node tests/stage-site.cjs
       - run: npm test
@@ -36,6 +37,11 @@ jobs:
           node-version: 24
       - name: Stage Public Assets
         run: node tests/stage-site.cjs
+      - name: Ensure Pages Project
+        run: node scripts/ensure-pages-project.cjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
         with:

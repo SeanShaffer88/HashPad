@@ -14,6 +14,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test tests/ensure-pages-project.test.cjs
       - run: node node_modules/@playwright/test/cli.js install --with-deps chromium
       - run: node tests/stage-site.cjs
       - run: npm test
