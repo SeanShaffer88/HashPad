@@ -8,6 +8,8 @@ Built with vanilla JavaScript and native browser APIs, based on [Anton Medvedev�
 
 [Toolkit Guide](docs/toolkit-guide.md) · [Module APIs](docs/modules-api.md) · [Design Contract](docs/expanded-toolkit.md) · [MIT License](LICENSE)
 
+**Windows beta:** [HashPad 0.1.0-beta.1 release, ZIP and checksums](https://github.com/SeanShaffer88/textarea/releases/tag/v0.1.0-beta.1) · [Release notes](docs/releases/0.1.0-beta.1.md). Unsigned Windows x64; installed WebView2 Runtime required.
+
 ![HashPad's Crimson workspace with the collapsible tools drawer and command search](docs/images/hashpad-workspace.png)
 
 ## What You Can Do
@@ -89,6 +91,6 @@ Tools → **Workflow & Capture** offers **Copy As WFBP** and **Agent Handoff**. 
 
 **Browser Clipper** provides two draggable bookmarklets and an installable [userscript](https://textarea-my-b9v.pages.dev/hashpad-clipper.user.js) for Violentmonkey/Tampermonkey. Select page text or links, then invoke the bookmark or userscript menu. It captures selected visible text or HTTP(S) links, includes a source URL without query/fragment, compresses locally, and opens HashPad. No form values, cookies, storage or background uploads. Clips are plaintext until protected. Sites may block bookmarklets through CSP; the userscript is an alternative. See the [capture guide](docs/workflow-guide.md).
 
-The optional [Windows x64 tray companion](desktop/README.md) hosts the complete bundled app offline. [Download the portable Windows beta candidate](https://github.com/SeanShaffer88/textarea/raw/refs/heads/master/desktop/downloads/HashPad-Desktop-0.1.0-beta.1-win-x64.zip), extract it into a writable folder, then open `HashPadDesktop.exe`. Close hides; Exit warns before discarding work; Ctrl+Alt+H is optional and temporary. Renderer recovery restores the last sealed URL. Public share links work outside the native host. Version 0.1.0-beta.1 is unsigned and requires an installed Microsoft Edge WebView2 Runtime. Read the [beta qualification results and limits](docs/desktop-beta-verification.md). App-owned state stays beside the executable; Microsoft runtime diagnostics remain governed by Windows policy. The web app needs no WebView2 installation.
+The optional [Windows x64 tray companion](desktop/README.md) hosts the complete bundled app offline. [Download the portable Windows beta](https://github.com/SeanShaffer88/textarea/releases/download/v0.1.0-beta.1/HashPad-Desktop-0.1.0-beta.1-win-x64.zip), extract it into a writable folder, then open `HashPadDesktop.exe`. Close hides; Exit warns before discarding work; Ctrl+Alt+H is optional and temporary. Renderer recovery restores the last sealed URL. Public share links work outside the native host. Version 0.1.0-beta.1 is unsigned and requires an installed Microsoft Edge WebView2 Runtime. Read the [beta qualification results and limits](docs/desktop-beta-verification.md). App-owned state stays beside the executable; Microsoft runtime diagnostics remain governed by Windows policy. The web app needs no WebView2 installation.
 
 Deployment requires the owner’s configured Cloudflare account ID and scoped Pages Edit token in GitHub Secrets. The Actions helper verifies `textarea-my` with production branch `main`, creates it only after the exact project-not-found response, and fails safely on other errors without logging credentials or API response bodies.

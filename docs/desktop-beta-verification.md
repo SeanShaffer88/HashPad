@@ -42,6 +42,9 @@ Qualification ran against installed WebView2 **158.0.4370.45**, Windows build
 to preserve the native download handler; focus emulation permits testing an
 occluded window. Camera denial used a fake media device; no real camera was opened.
 
+Before publication, the same 24 native groups were rerun successfully after the
+installed runtime updated to **158.0.4370.61**. The ZIP and executable were unchanged.
+
 ## Idle Resources And State
 
 Six samples measured the host plus six profile-matched WebView2 processes, without

@@ -1,13 +1,13 @@
-# HashPad Desktop (Beta Candidate)
+# HashPad Desktop (Beta)
 
 A native Windows x64 tray host for the complete offline HashPad app. The executable
 uses Win32 and the installed Microsoft Edge WebView2 Runtime; no Electron, Node,
 .NET runtime or browser engine is bundled. WebView2 Runtime is required and is not
-automatically installed. Version **0.1.0-beta.1** is an unsigned beta candidate,
-qualified on Windows x64 with WebView2 158.0.4370.45. See the
+automatically installed. Version **0.1.0-beta.1** is an unsigned beta release,
+qualified on Windows x64 with WebView2 158.0.4370.45 and 158.0.4370.61. See the
 [beta verification report](../docs/desktop-beta-verification.md) for scope and limits.
 
-[Download Windows x64 Beta ZIP](https://github.com/SeanShaffer88/textarea/raw/refs/heads/master/desktop/downloads/HashPad-Desktop-0.1.0-beta.1-win-x64.zip)
+[Download Windows x64 Beta ZIP](https://github.com/SeanShaffer88/textarea/releases/download/v0.1.0-beta.1/HashPad-Desktop-0.1.0-beta.1-win-x64.zip)
 or check the [package checksum and source revision](downloads/README.md).
 Extract the entire ZIP into a writable folder, then open `HashPadDesktop.exe`.
 
