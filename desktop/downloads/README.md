@@ -1,5 +1,17 @@
 # Portable Desktop Download
 
+[Download HashPad Desktop 0.1.0-beta.1 Repack 1 For Windows x64](https://github.com/SeanShaffer88/HashPad/releases/download/v0.1.0-beta.1/HashPad-Desktop-0.1.0-beta.1-repack1-win-x64.zip).
+
+Package revision **repack1** refreshes the bundled web assets and guide links. Its native executable remains the original unsigned **0.1.0-beta.1** Windows x64 beta, unchanged byte-for-byte. Extract the complete wrapper folder into a writable location and run HashPadDesktop.exe. Installed Microsoft Edge WebView2 Runtime is required.
+
+New ZIP: **468,327 bytes**, **35 files**. SHA256: **84f9841b92b25dc2e37605c1a355c92445d7ac65aeea2be5010be5429d671164**.
+
+[Repack provenance and complete file inventory](provenance-repack1.json), [repack checksums](SHA256SUMS-repack1.txt), and [repack notes](RELEASE_NOTES-repack1.md) identify the native source, separate web source, and exact packaged README hash. The native executable SHA256 is unchanged: 37ee711af4800c61fe31581cdce480a42ba8abbc1152603a595177ca26484f0d. No native rebuild or new runtime qualification is implied.
+
+The original beta and earlier archives below retain their bytes, provenance, checksum lines, and historical tag. Active download links use the new repack; the existing beta release receives distinct additional assets.
+
+# Original Beta Package (Historical)
+
 [Download HashPad Desktop 0.1.0-beta.1 For Windows x64](https://github.com/SeanShaffer88/HashPad/releases/download/v0.1.0-beta.1/HashPad-Desktop-0.1.0-beta.1-win-x64.zip).
 
 Extract the entire ZIP into a writable folder and run `HashPadDesktop.exe`.

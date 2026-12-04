@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 2,
+  "version": "0.1.0-beta.1",
+  "packageRevision": "repack1",
+  "nativeSourceCommit": "5a95f0b55ebfd60ca6726c2f2ca8b03c7f581694",
+  "webSourceCommit": "597869729b7bc13c86eb22f484f9bee0aaa69c1a",
+  "platform": "windows-x64",
+  "shareBaseURL": "https://hashpad-c9l.pages.dev/",
+  "archive": {
+    "name": "HashPad-Desktop-0.1.0-beta.1-repack1-win-x64.zip",
+    "sizeBytes": 468327,
+    "sha256": "84f9841b92b25dc2e37605c1a355c92445d7ac65aeea2be5010be5429d671164",
+    "topLevelDirectory": "HashPad-Desktop-0.1.0-beta.1-repack1-win-x64"
+  },
+  "executable": {
+    "name": "HashPadDesktop.exe",
+    "sizeBytes": 409600,
+    "sha256": "37ee711af4800c61fe31581cdce480a42ba8abbc1152603a595177ca26484f0d",
+    "reusedWithoutRebuild": true
+  },
+  "originalArchive": {
+    "name": "HashPad-Desktop-0.1.0-beta.1-win-x64.zip",
+    "sha256": "dcbb9070b8618d443a99dc0a03e9418e586250fb414c4a9d7f1b3766394a216d",
+    "unchanged": true
+  },
+  "documentationInputs": [
+    {
+      "repositoryPath": "desktop/README.md",
+      "packagedPath": "README.md",
+      "sha256": "f419428562ba40c23df33c43c7cf0dc0d31d68ac6694a3e32ff106c974a751de",
+      "dirtyAtPackaging": true,
+      "note": "Exact content hash binds refreshed documentation before the repack commit exists."
+    }
+  ],
+  "otherInputs": [
+    {
+      "repositoryPath": "desktop/Package.ps1",
+      "sha256": "9fce58a731945baf1a78653d3495ed911e3058afbec0e0a2e2a2924faee212c9"
+    },
+    {
+      "repositoryPath": "public-assets.json",
+      "sha256": "93347268723baff8864ea4268c38de1880c78be255bb34f07a8c91611a5828c1"
+    },
+    {
+      "repositoryPath": "LICENSE",
+      "sha256": "01c2211db818e24652ce19510b227e90f914efd2d09451f251eff5f15d9f2d19"
+    }
+  ],
+  "packageFiles": 35,
+  "inventory": [
+    {
+      "path": "app/404.html",
+      "sizeBytes": 1280,
+      "sha256": "116ef1227e25344797370a202bce71d967071a9b4adfa84f0e1a12621986adb9"
+    },
+    {
+      "path": "app/app.js",
+      "sizeBytes": 33325,
+      "sha256": "c2aeaf7dc0b2246945301e88136855f16ab9c6e8c80ba752f8f379961272e9ce"
+    },
+    {
+      "path": "app/board.js",
+      "sizeBytes": 5981,
+      "sha256": "7b49090cea786643a522bbd98740bb9ac83a564ba16f41ed021852b9f03360ba"
+    },
+    {
+      "path": "app/calc.js",
+      "sizeBytes": 9702,
+      "sha256": "899c62930e1ca2574a5f6201e3181e0c32ef7762c4073847415bfec758c471c3"
+    },
+    {
+      "path": "app/clipper.js",
+      "sizeBytes": 6267,
+      "sha256": "a038b7b6b18ff590b8b2d8fe8d8d0b126a4182af3add4bdff2816febf46d0ffe"
+    },
+    {
+      "path": "app/diff.js",
+      "sizeBytes": 3517,
+      "sha256": "40bb57d85bbf59fb66654b213ec50b12c21a50382aad720dc10b12c1604b6f21"
+    },
+    {
+      "path": "app/extras.js",
+      "sizeBytes": 37907,
+      "sha256": "1d70dff70bd4108a2c533b19db6f55a4e6714095b1881cb25832698d512a8c3c"
+    },
+    {
+      "path": "app/favicon.ico",
+      "sizeBytes": 4414,
+      "sha256": "9d808fe27b428ed93ca3112cbc2f7d9cfd8b071e5545eead3509acdf956be269"
+    },
+    {
+      "path": "app/hashpad-clipper.user.js",
+      "sizeBytes": 5440,
+      "sha256": "8fae697ff50e999474479baebd8c99ae12f3fa17673c36c12ac2469adc13a6cc"
+    },
+    {
+      "path": "app/icon.png",
+      "sizeBytes": 2136,
+      "sha256": "e62854c2c0ea56fac8b8b48ade7f9691a87df1099c2e72c044c8f3a60f96b8cd"
+    },
+    {
+      "path": "app/index.html",
+      "sizeBytes": 7464,
+      "sha256": "80730cb663bb08dd6cf15b9e3c44b958d2ac4208d5e45dda4a54185c764f99f3"
+    },
+    {
+      "path": "app/LICENSE",
+      "sizeBytes": 1092,
+      "sha256": "01c2211db818e24652ce19510b227e90f914efd2d09451f251eff5f15d9f2d19"
+    },
+    {
+      "path": "app/manifest.json",
+      "sizeBytes": 397,
+      "sha256": "ecbbbc30f3342bac8e476d26e451ea2270ada4f594b06c00b60674e1e1890983"
+    },
+    {
+      "path": "app/modules-ui.js",
+      "sizeBytes": 12602,
+      "sha256": "ca058588400c0abd67c8c9e27a8c7f7a22e4be812a98de1991e665a62f31b3de"
+    },
+    {
+      "path": "app/modules.css",
+      "sizeBytes": 7010,
+      "sha256": "e1a662e1904f2edc83d4c465737d69096beb37487ca609e4ce1d6d38cb338b26"
+    },
+    {
+      "path": "app/scratchpad.css",
+      "sizeBytes": 7995,
+      "sha256": "cd996843c56cf3ebeb88eb13f11537c594a37bfe328ca227986e5573ab8314db"
+    },
+    {
+      "path": "app/scratchpad.js",
+      "sizeBytes": 5634,
+      "sha256": "0a2f8b91c2b74ed5cb21356f27520a7eb9d935cd64a950e46b19806059372402"
+    },
+    {
+      "path": "app/standalone-shell.js",
+      "sizeBytes": 530430,
+      "sha256": "713618362a58dd7d3287f7e2d3ce1937eac4a82d31b822c6acf5e98857b47a89"
+    },
+    {
+      "path": "app/sw.js",
+      "sizeBytes": 1566,
+      "sha256": "3fd8093d224b0a22cbff18adcbf9c832bbd1458ac161cedcb979083049b2f296"
+    },
+    {
+      "path": "app/toolkit-ui.js",
+      "sizeBytes": 26100,
+      "sha256": "01e571cb1a6f0e71b9791fb6939474dfd327b3ed02c43a6515af96577c2ab5e9"
+    },
+    {
+      "path": "app/toolkit.css",
+      "sizeBytes": 4314,
+      "sha256": "536a46c4e7703c82bf04574b2223c62b37f9401bd0ec898f2079b1f234507bea"
+    },
+    {
+      "path": "app/toolkit.js",
+      "sizeBytes": 15515,
+      "sha256": "294abc539eeefa900ed8641f1ba7102f0d30313e7cbf8af03d18133f33773251"
+    },
+    {
+      "path": "app/vault.js",
+      "sizeBytes": 6139,
+      "sha256": "c70f005dde50901a501ce7b3c252849fc859e837df26915501b4b6303b53dc55"
+    },
+    {
+      "path": "app/vendor/jsQR-LICENSE.txt",
+      "sizeBytes": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    {
+      "path": "app/vendor/jsQR.js",
+      "sizeBytes": 256723,
+      "sha256": "3325b0888fa4745c4e6940897d8c4f426fbaae76901fcbfe1871a04e90a51655"
+    },
+    {
+      "path": "app/vendor/qrcodegen.js",
+      "sizeBytes": 45350,
+      "sha256": "2511bc17f40a3c41d4a0578995db956b38997334d3d20113a5d4dc5c49c69480"
+    },
+    {
+      "path": "app/vendor/README.md",
+      "sizeBytes": 1184,
+      "sha256": "07ca4a66f3048b81ad53c2ca1d04c37219a2feef80e01516a66f05258b290ff1"
+    },
+    {
+      "path": "app/workflow-ui.js",
+      "sizeBytes": 7493,
+      "sha256": "df65d951b575cdbf98cf0411a8a03df51102f56bbde2eb4cb92a1b09ad847045"
+    },
+    {
+      "path": "app/workflow.js",
+      "sizeBytes": 2828,
+      "sha256": "3abcbe00e196dcb209cc5445f26d463c1ce7c095ccc18004af701ec1d6a96a76"
+    },
+    {
+      "path": "app/workspace.js",
+      "sizeBytes": 4017,
+      "sha256": "7be818e1e76ceb73f77cb16759effcc2b0cb85455f1eddac0128117e3b89d7bb"
+    },
+    {
+      "path": "HashPadDesktop.exe",
+      "sizeBytes": 409600,
+      "sha256": "37ee711af4800c61fe31581cdce480a42ba8abbc1152603a595177ca26484f0d"
+    },
+    {
+      "path": "LICENSE",
+      "sizeBytes": 1092,
+      "sha256": "01c2211db818e24652ce19510b227e90f914efd2d09451f251eff5f15d9f2d19"
+    },
+    {
+      "path": "Microsoft-WebView2-LICENSE.txt",
+      "sizeBytes": 1487,
+      "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55"
+    },
+    {
+      "path": "Microsoft-WebView2-NOTICE.txt",
+      "sizeBytes": 3894,
+      "sha256": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90"
+    },
+    {
+      "path": "README.md",
+      "sizeBytes": 6990,
+      "sha256": "f419428562ba40c23df33c43c7cf0dc0d31d68ac6694a3e32ff106c974a751de"
+    }
+  ],
+  "signed": false,
+  "runtime": "Installed Microsoft Edge WebView2 Runtime",
+  "verification": {
+    "originalNativeReport": "../../docs/desktop-beta-verification.md",
+    "webSourceEvidence": "Existing 87 browser and 26 helper checks at webSourceCommit; reused only for unchanged web inputs.",
+    "repackScope": "Static package inventory, source correspondence and hash review; final independent verification follows.",
+    "unperformed": [
+      "No native rebuild",
+      "No new native lifecycle, installer, accessibility or performance qualification",
+      "No byte-for-byte reproducible archive claim"
+    ]
+  }
+}

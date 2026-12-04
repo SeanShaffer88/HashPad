@@ -1,0 +1,3 @@
+84f9841b92b25dc2e37605c1a355c92445d7ac65aeea2be5010be5429d671164  HashPad-Desktop-0.1.0-beta.1-repack1-win-x64.zip
+2f6573149b2bd90299c9e4887deb3ea874afcc2c6a7188917efbb40f91019e2c  provenance-repack1.json
+d7f90c96090795ccb021d710ef6ed4170be7acdec29d5e3341597ecffdec387a  RELEASE_NOTES-repack1.md
