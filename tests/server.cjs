@@ -6,8 +6,8 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const server = http.createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
-    if (!pathname.startsWith('/textarea/')) { response.writeHead(404).end(); return }
-    const relative = pathname.slice('/textarea/'.length) || 'index.html'
+    if (!pathname.startsWith('/HashPad/')) { response.writeHead(404).end(); return }
+    const relative = pathname.slice('/HashPad/'.length) || 'index.html'
     const file = path.resolve(root, relative)
     if (!file.startsWith(root + path.sep)) { response.writeHead(403).end(); return }
     const body = await fs.readFile(file)

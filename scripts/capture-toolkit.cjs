@@ -6,7 +6,7 @@ const fs = require('node:fs/promises'),
 const server = require('../tests/server.cjs')
 const output = path.resolve(process.argv[2] || 'work/toolkit-screenshots')
 const fixtures = {
-  note: '# A Portable Workspace\n\nOne link. Every useful view.\n\n## Goal\nKeep a spec, a budget and a checklist together.\n\n## Constraints\n- No backend or telemetry\n- Works offline\n- Plain text remains the source\n\n[HashPad] - https://github.com/SeanShaffer88/textarea',
+  note: '# A Portable Workspace\n\nOne link. Every useful view.\n\n## Goal\nKeep a spec, a budget and a checklist together.\n\n## Constraints\n- No backend or telemetry\n- Works offline\n- Plain text remains the source\n\n[HashPad] - https://github.com/SeanShaffer88/HashPad',
   grid: 'Project,Hours,Status\nHashPad,24,Doing\nDocumentation,8,Todo\nTesting,12,Done\nDesign,6,Done',
   regex:
     '# regex: {"pattern":"(?<name>Hash\\\\w+)","flags":"g","replacement":"$<name>","tests":[]}\nHashPad travels in a link. HashVault keeps its secrets locked.',
@@ -36,7 +36,7 @@ const fixtures = {
           data
         },
         hash = deflateRawSync(JSON.stringify(wire)).toString('base64url')
-      await page.goto('http://127.0.0.1:4187/textarea/#' + hash)
+      await page.goto('http://127.0.0.1:4187/HashPad/#' + hash)
       await page.waitForFunction(
         (type) => document.body.dataset.workspace === type,
         type
@@ -65,7 +65,7 @@ const fixtures = {
     }
     for (const theme of ['gruvbox', 'paper']) {
       await page.goto(
-        'http://127.0.0.1:4187/textarea/#' +
+        'http://127.0.0.1:4187/HashPad/#' +
           deflateRawSync(
             JSON.stringify({
               v: 2,

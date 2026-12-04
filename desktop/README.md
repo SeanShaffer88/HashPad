@@ -7,7 +7,7 @@ automatically installed. Version **0.1.0-beta.1** is an unsigned beta release,
 qualified on Windows x64 with WebView2 158.0.4370.45 and 158.0.4370.61. See the
 [beta verification report](../docs/desktop-beta-verification.md) for scope and limits.
 
-[Download Windows x64 Beta ZIP](https://github.com/SeanShaffer88/textarea/releases/download/v0.1.0-beta.1/HashPad-Desktop-0.1.0-beta.1-win-x64.zip)
+[Download Windows x64 Beta ZIP](https://github.com/SeanShaffer88/HashPad/releases/download/v0.1.0-beta.1/HashPad-Desktop-0.1.0-beta.1-win-x64.zip)
 or check the [package checksum and source revision](downloads/README.md).
 Extract the entire ZIP into a writable folder, then open `HashPadDesktop.exe`.
 

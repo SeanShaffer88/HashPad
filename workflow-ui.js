@@ -216,7 +216,7 @@
     button('Browser Clipper…', clipper)
     const native = el('a', 'Windows Tray Companion Guide')
     native.href =
-      'https://github.com/SeanShaffer88/textarea/blob/master/desktop/README.md'
+      'https://github.com/SeanShaffer88/HashPad/blob/master/desktop/README.md'
     native.target = '_blank'
     native.rel = 'noopener noreferrer'
     section.append(native)

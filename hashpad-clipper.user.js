@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         HashPad Clipper
-// @namespace    https://github.com/SeanShaffer88/textarea
-// @version      1.0.1
+// @namespace    https://github.com/SeanShaffer88/HashPad
+// @version      1.0.2
 // @description  Clip selected text or selected links to HashPad on demand.
 // @match        https://*/*
 // @match        http://*/*
