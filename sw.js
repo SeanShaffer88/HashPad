@@ -1,7 +1,7 @@
 // Cache only this app's public shell. Document text remains in the URL fragment.
 const CACHE_PREFIX = 'hashpad-' + self.registration.scope + '|'
-const CACHE_NAME = CACHE_PREFIX + '2026-12-03-v1'
-const ASSETS = ['./', './index.html', './scratchpad.css', './scratchpad.js', './app.js', './manifest.json', './favicon.ico', './icon.png']
+const CACHE_NAME = CACHE_PREFIX + '2026-12-03-v2'
+const ASSETS = ['./', './index.html', './scratchpad.css', './modules.css', './scratchpad.js', './board.js', './diff.js', './calc.js', './workspace.js', './vault.js', './modules-ui.js', './app.js', './manifest.json', './favicon.ico', './icon.png']
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()))

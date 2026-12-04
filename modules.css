@@ -1,0 +1,226 @@
+/* Module surfaces share the supplied HashPad theme and native controls. */
+[hidden] { display: none !important; }
+
+body[data-workspace]:not([data-workspace="note"]) #editor,
+body[data-workspace]:not([data-workspace="note"]) #viewer { display: none !important; }
+
+#workspaceSegments {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+}
+#workspaceSegments button {
+  min-width: 0;
+  min-height: 34px;
+  padding: 7px 4px;
+  text-align: center;
+  font-size: 11px;
+}
+#workspaceSegments button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.workspace-pane {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 4rem clamp(1rem, 3vw, 2rem) 4rem;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.module-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.module-columns > * { min-width: 0; }
+.module-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: .5rem;
+  margin-bottom: 1rem;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.module-field input,
+.module-field textarea,
+.workspace-pane select,
+#vaultDialog input,
+#vaultPanel input {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--text);
+  padding: .75rem;
+  font: inherit;
+  caret-color: var(--accent);
+  accent-color: var(--accent);
+}
+.module-field textarea {
+  width: 100%;
+  min-height: 260px;
+  height: 42dvh;
+  resize: vertical;
+  font-size: 15px;
+  line-height: 1.65;
+  tab-size: 4;
+}
+.module-field input { width: 100%; font-size: 14px; }
+.module-field input:read-only,
+.module-field textarea:read-only { cursor: text; }
+.workspace-pane :is(input, textarea, select):focus-visible,
+#vaultDialog input:focus-visible,
+#vaultPanel input:focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 3px;
+}
+.workspace-pane button { max-width: 100%; }
+
+#diffCompare { margin-bottom: 1rem; }
+#diffResult { min-width: 0; }
+.diff-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
+}
+.diff-row pre {
+  min-width: 0;
+  padding: .375rem .75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.diff-row pre + pre { border-left: 1px solid var(--border); }
+.diff-remove pre:first-child { background: var(--accent-soft); }
+.diff-add pre:last-child { background: color-mix(in srgb, #39834b 20%, transparent); }
+
+#calcBasePx { width: min(100%, 9rem); }
+#calcResults {
+  min-width: 0;
+  min-height: 220px;
+  padding: .75rem;
+  border-left: 1px solid var(--border);
+}
+.calc-result,
+.calc-error {
+  min-height: 1.65em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  line-height: 1.65;
+}
+.calc-error { color: var(--accent-hover); }
+[data-theme="gruvbox"] .calc-error { color: var(--text); text-decoration: underline wavy var(--accent); }
+
+.board-add { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+.board-add select { font-size: 12px; padding: .5rem .75rem; }
+.board-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+.board-columns > section,
+.board-checklist > section {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.board-columns > section { min-height: 180px; }
+.board-columns h2 {
+  padding: .75rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 600;
+}
+.board-columns > section > .hint,
+.board-checklist > section > .hint { padding: .75rem; }
+.board-task { min-width: 0; padding: .75rem; border-bottom: 1px solid var(--border); }
+.board-task:last-child { border-bottom: 0; }
+.task-label { display: flex; align-items: flex-start; min-width: 0; gap: .5rem; }
+.task-label input { flex: 0 0 auto; width: 16px; height: 16px; margin-top: .25rem; accent-color: var(--accent); }
+.task-label span { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+.task-label input:checked + span { color: var(--text-muted); text-decoration: line-through; }
+.task-controls { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .75rem; }
+.task-controls button.tool-btn { min-height: 28px; padding: .25rem .375rem; font-size: 10px; }
+.board-task[draggable="true"] { cursor: grab; }
+.board-task[draggable="true"]:active { cursor: grabbing; }
+
+#lockedSurface {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  place-items: center;
+  padding: 4rem 1rem 2rem;
+}
+#vaultPanel {
+  width: min(100%, 420px);
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+#vaultPanel h1 { margin-bottom: .75rem; font-size: 22px; }
+#vaultPanel p { font-size: 12px; line-height: 1.65; color: var(--text-muted); }
+#vaultPanel label,
+#vaultDialog label { display: grid; min-width: 0; gap: .5rem; margin: 1rem 0; font-size: 12px; }
+#vaultPanel input,
+#vaultDialog input { width: 100%; font-size: 16px; }
+#vaultPanel button { margin-top: .5rem; }
+#vaultDialog { width: min(440px, calc(100vw - 24px)); border-radius: 6px; }
+#vaultDialog h2 { font-size: 18px; }
+#vaultDialog button { margin: .5rem .375rem 0 0; }
+#vaultStatus { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+
+.view-suggestion {
+  position: static;
+  width: 100%;
+  min-height: 32px;
+  max-width: 100%;
+  padding: .5rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.view-suggestion:hover { border-color: var(--accent); color: var(--text); }
+
+@media (max-width: 850px) {
+  .module-columns, .board-columns { grid-template-columns: minmax(0, 1fr); }
+  .workspace-pane { padding: 4rem 1rem; }
+  .module-field textarea { min-height: 200px; height: 34dvh; }
+  .module-field input { font-size: 16px; }
+  #calcResults { min-height: 120px; border-left: 0; border-top: 1px solid var(--border); }
+  .board-columns > section { min-height: 100px; }
+}
+@media (max-width: 480px) {
+  .diff-row { grid-template-columns: minmax(0, 1fr); }
+  .diff-row pre + pre { border-left: 0; border-top: 1px dashed var(--border); }
+  #vaultPanel { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace-pane *, #vaultDialog *, #vaultPanel * { transition: none; scroll-behavior: auto; }
+}
+@media print {
+  .view-suggestion, #lockedSurface { display: none !important; }
+  .workspace-pane { overflow: visible; padding: 1rem; color: #111; background: white; }
+}

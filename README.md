@@ -1,41 +1,42 @@
 # HashPad
 
-A minimalist, stateless scratchpad based on [antonmedv/textarea](https://github.com/antonmedv/textarea). Your document is compressed into the URL fragment. No account, cloud note, runtime dependency, analytics, or document upload is required.
+A stateless browser scratchpad based on [Anton Medvedev’s textarea](https://github.com/antonmedv/textarea), using vanilla JavaScript and native browser APIs. No runtime packages, account, document server, analytics, or external requests are required. The original MIT [LICENSE](LICENSE) covers this fork; the repository owner supplied the HashPad visual reference.
 
-## Use
+## One Text, Four Views
 
-Open `index.html` directly from disk or serve this directory over HTTP. The browser must support `CompressionStream` and `DecompressionStream` with `deflate-raw`. Open **Tools** or press Ctrl/Cmd+Backslash. Escape closes the drawer and restores focus to its button.
+Open `index.html` from disk or serve the public assets over HTTPS/localhost. Open Tools or press Ctrl/Cmd+Backslash. The four buttons at the top of the drawer select interpretations of **one shared text buffer**; switching views never replaces or reformats its contents.
 
-- **Templates:** append an AI Prompt Blueprint, Bookmark / Link Bundle, Bug / Audit Spec, Project Blueprint, or Snippet / Regex / JSON without replacing existing notes.
-- **Copy Clean Text / Copy Clean Prompt:** copy plain text with surrounding whitespace removed. Code indentation inside the document is preserved.
-- **Links:** use `[Title] - https://example.com` or paste bare HTTP(S) URLs and choose **Format Links**. Read-only view makes HTTP(S) URLs clickable; HTML remains literal text.
-- **Themes:** Crimson, Gruvbox, and Paper are stored with the document in its URL.
-- **Share:** Copy Edit Link or Copy Read-Only View Link includes the latest editor text, even before the autosave delay expires. Clipboard failures offer a manual-copy dialog.
-- **View mode:** hides the native textarea, presents a safe read-only viewer, and disables text transforms/templates. **Clone & Edit** creates an editable history entry; Back returns to view mode. Read-only mode prevents accidental changes; anyone with the URL can create an editable copy.
-- **Quick Transforms:** collapsed by default. Trim, deterministic line sort, dedupe, link formatting, JSON formatting/minification, JSON string escape/unescape, and regex escape apply to the whole document. JSON Unescape requires a quoted JSON string. Invalid JSON leaves text unchanged. Regex Escape quotes metacharacters; it does not execute a regular expression.
-- **Undo:** button or Ctrl/Cmd+Z restores edits and transforms, including Clear Pad. Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y redoes. History holds the latest 200 text snapshots in memory and resets when another URL loads.
-- **Export:** Save as TXT or standalone HTML; Ctrl/Cmd+S exports HTML. HTML export contains safe literal text and theme styling without scripts or external assets.
+- **Note:** native textarea, structured prompt/blueprint/link/spec templates, plain-text copy, built-in Crimson/Gruvbox/Paper themes, and collapsed whole-document transforms. Templates append. JSON errors preserve the text; regex escape quotes metacharacters without executing regex input.
+- **Diff:** two textareas split by the exact boundary `\n---HASHPAD_DIFF---\n`. An existing standalone `===` line is also recognized without changing it. Editing the left side of an unsplit note preserves unsplit text; entering a right side adds the canonical boundary. Compare shows aligned additions/deletions/unchanged lines, including whitespace and trailing empty lines. Bounds: 100,000 characters, 500 lines, 10,000 characters per line on each side, and 250,000 allocated LCS cells.
+- **Calc:** line calculations, earlier variables, parentheses, arithmetic, relative additive percentages, dollar amounts, px/rem, and decimal/binary byte conversions. `$45 * 3 + 12%` gives `$151.20`; `1440px in rem` gives `90 rem` with base 16; MB is decimal and MiB binary. An editable base writes an explicit `# rem-base: 20` source directive. Results are computed, never trusted from a URL. No exchange rates, arbitrary functions, JavaScript execution, or compound units. Floating-point rounding applies. Invalid lines report local errors. Limits: 200 lines, 1,000 characters and 256 tokens per line, nesting 32, and 10,000 evaluation operations.
+- **Board:** ordinary Markdown checkboxes under `## Todo`, `## Doing`, and `## Done`, shown as checklist or Kanban. Add, tick, edit, move, delete, and native card drag/drop patch the shared Markdown immediately. Unrecognized prose and lines are preserved. Checklist ticks only change the checkbox; Kanban ticks/moves keep Done consistent. Native Move buttons support keyboard and touch. IDs exist only in memory and refer to a particular source revision. Limits: 200 tasks, 500 characters per task, 200,000 source characters. Layout is a local presentation choice.
 
-A first line starting with `# ` sets the page title. The drawer shows the total URL character count: below 2,000 green, 2,000–6,000 amber, above 6,000 crimson. These are sharing guidance, not guaranteed browser/service limits. The viewer and drawer remain usable on narrow screens.
+Notes containing checkboxes or a Diff boundary offer a subtle view suggestion. Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z undo/redo shared text changes; undo history holds at most 200 snapshots in memory. Reload/navigation clears it. Escape closes Tools and restores focus. The first `# ` line sets the unprotected title.
 
-## URL Format and Compatibility
+## Sharing and Exports
 
-New links store UTF-8 JSON `{v:1,mode:"edit"|"view",theme:"crimson"|"gruvbox"|"paper",text:string}` compressed with raw deflate and unpadded URL-safe Base64. Imported legacy inline styles use an optional `style` extension. Existing compressed `text` and `text\0style` textarea links still load. The transitional third-NUL metadata format is also accepted. Only recognized versioned JSON envelopes are interpreted; ordinary JSON notes remain literal text. If decompression fails, the raw hash is safely decoded as text in edit mode, including malformed URI escapes.
+Copy Edit Link / Copy Read-Only View Link encodes the latest complete shared buffer, active view, and theme. View mode disables data mutation; Clone & Edit retains the text. View mode prevents accidental changes, not copying or creating an editable link. Clipboard failure offers a manual-copy dialog. The URL counter measures the total URL: below 2,000 green, 2,000–6,000 amber, above 6,000 crimson. These are guidance, not guaranteed sharing limits.
 
-Decoded documents are limited to 4 MB; encoded hashes to 2,000,000 characters. Asynchronous saves and loads use revision checks so stale compression cannot replace newer text or navigation. The whole document must fit in a URL supported by the browser and the sharing destination. URL fragments are not sent in HTTP requests, but browser history, clipboard recipients, extensions, and anyone receiving the link can read the note. Compression is not encryption.
+Save as TXT or standalone Unicode HTML; Ctrl/Cmd+S exports HTML. Exports contain literal text and no executable user HTML. Ordinary unprotected URLs are compressed, **not encrypted**. URLs can remain in browser history, clipboard tools, messages, or recipients’ records.
 
-Legacy CSS is restricted to presentation properties such as font, color, padding, and line spacing. Resource-loading CSS, custom properties, and unsupported declarations are excluded from rendering and exports. This preserves common font/color styles while preventing imported styles from making external requests. Textarea inline styling modified through DevTools is not observed; use the built-in theme presets.
+## HashVault
 
-## Offline and Hosting
+**Lock with Passphrase** in Share & Copy opens a password/confirmation dialog. Protect & Copy Link encrypts the complete current document, replaces the URL with an encrypted link, copies it, and leaves the local workspace unlocked. Every later autosave, view switch, and edit/view share remains encrypted. **Lock Now** first seals the latest text; only after success does it clear plaintext controls, results, undo history, manual-copy fields, and key references. Failure retains recoverable unlocked work. Unlock requires the passphrase again. Remove Protection is an explicit confirmed operation.
 
-All runtime assets use relative paths and classic scripts so direct `file://` use needs no module server. Service-worker installation requires HTTPS or localhost; it is intentionally skipped on disk. Once a hosted copy loads successfully, its shell is cached for offline use under the current app scope. Updates replace this app's own versioned cache without deleting unrelated caches. No document text is stored in Cache Storage.
+Cryptography: native SubtleCrypto PBKDF2-HMAC-SHA-256 with 600,000 iterations, a random 16-byte session salt, nonextractable AES-256-GCM key, a fresh random 12-byte IV for every seal, and 128-bit authentication tag. The entire inner document is encrypted **before** compressing the outer wrapper. The protocol authenticates version, view, mode, theme, and fixed crypto parameters. A recognized encrypted link never falls back to editable raw text on authentication/parse failure. Protected titles are generic, including while unlocked. Decrypted clipboard/export operations use explicit labels and confirmation.
 
-The runtime has no build step. Deploy only the public asset allowlist, not development dependencies or tests. Existing deployment uses a staged static directory. Development tools are test-only and are not shipped to the browser.
+Use a strong passphrase: it cannot be recovered. Encryption cannot erase previously shared plaintext URLs, browser history, downloads, screenshots, or clipboard contents. It cannot protect an unlocked page against malicious extensions, compromised scripts/devices, or weak-password guessing. JavaScript reference clearing is best effort, not guaranteed physical memory erasure. Encryption increases URL length; large links may exceed transport limits. This implementation is independently tested, not a security certification. Missing Web Crypto disables Vault with a secure-context message; other views remain usable. Disk crypto availability is browser-dependent.
 
-## Development and Verification
+## Wire Format and Compatibility
 
-`npm ci` installs test-only dependencies. `npm test` runs the declared checks; see `package.json` and `tests/` for exact scripts. Browser tests use an isolated Playwright browser profile. Run the CI workflow for reproducible validation. Browser automation does not establish full screen-reader accessibility or support in every browser.
+New plaintext documents use exact UTF-8 JSON `{v:2,type:"note"|"diff"|"calc"|"board",mode:"edit"|"view",theme:"crimson"|"gruvbox"|"paper",enc:false,data:string}`, raw deflate, and unpadded URL-safe Base64 in the fragment. No separate hidden drafts or calculator output caches are serialized.
 
-## Provenance and License
+Vault links use `#vault1.` followed by compressed JSON with the same metadata, `enc:true`, and `data:{salt,iv,ciphertext}`. Binary fields are unpadded base64url. AAD is UTF-8 `JSON.stringify(['HashVault',2,type,mode,theme,'PBKDF2-SHA256',600000,'AES-GCM-256',128])`. Authenticated inner metadata must match the outer wrapper.
 
-Original textarea by Anton Medvedev, MIT. This fork retains the original [LICENSE](LICENSE). The HashPad visual reference was supplied by the repository owner. New code uses standard browser APIs; no third-party runtime source is bundled.
+Existing v1 textarea envelopes, compressed text/NUL/style, literal JSON notes, and raw fragment text import into Note. Imported styles pass a presentation-only CSS allowlist; resource-loading declarations are excluded. The exact v2 format persists text/theme, not legacy custom inline CSS. Nonversioned malformed compression falls back to safe raw text; recognized invalid/encrypted versioned data does not silently become a note. Encoded inputs are limited to 2,000,000 characters; ordinary documents/inner plaintext to 4 MB; encrypted outer JSON to 6 MB, all with bounded processing.
+
+## Runtime, Offline, and Modules
+
+The browser must support native raw-deflate CompressionStream/DecompressionStream. Classic scripts and relative paths support direct `file://` opening without a module server. Service workers require HTTPS or localhost and are skipped on disk. After a successful hosted visit, the public shell is cached for offline use under the app scope; cache cleanup preserves unrelated/nested app caches. No note, key, or passphrase is written to localStorage, sessionStorage, IndexedDB, or shell caches.
+
+There is no runtime build step. Deploy only the public staged allowlist, not tests or development dependencies. The existing Cloudflare deployment still requires the owner’s configured credentials. Test tooling is dev-only. See [module APIs and consumption example](docs/modules-api.md), [design](docs/modules-design.md), `package.json`, and `tests/` for reproducible checks and their limits.
