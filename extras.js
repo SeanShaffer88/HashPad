@@ -242,6 +242,7 @@
       )
     }
     const tools = section('Text Workbench')
+    const workflow = WorkflowUI.create({...host,download})
     for (const name of [
       'Transform Recipe',
       'Template Builder',
@@ -352,7 +353,7 @@
         throw Error('Standalone shell is unavailable. Refresh the app.')
       const doc = new DOMParser().parseFromString(shell, 'text/html')
       doc.getElementById('export-state').textContent =
-        `globalThis.HashStandaloneExport=true;if(!location.hash)history.replaceState(null,'',${JSON.stringify(hash)});`
+        `globalThis.HashPadHost={shareBaseURL:${JSON.stringify(['http:','https:'].includes(new URL(url).protocol)?HashWorkflow.shareBase(url):HashWorkflow.PUBLIC_URL)}};globalThis.HashStandaloneExport=true;if(!location.hash)history.replaceState(null,'',${JSON.stringify(hash)});`
       download(
         '<!DOCTYPE html>\n' + doc.documentElement.outerHTML,
         'HashPad-standalone.html',
@@ -406,6 +407,7 @@
       d.classList.add('command-dialog')
       d.append(list)
       const options = []
+      options.push(...workflow.commands)
       for (const [type, name] of Object.entries(labels))
         options.push({ label: 'View: ' + name, run: () => host.switch(type) })
       for (const name of Object.keys(HashTools.transforms))

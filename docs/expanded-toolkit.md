@@ -33,7 +33,7 @@ No backend, telemetry, cloud sync, external fonts or runtime network dependencie
 Local snapshots are opt-in and browser scoped. Read-only is a presentation mode.
 Expiry is a hint, not access control. JWT inspection does not verify signatures.
 Markdown is a safe subset; diagram syntax is deliberately smaller than Mermaid.
-Desktop wrapper, browser clipper and AI workflow handoff remain deferred.
+Desktop tray hosting, browser clipping and reviewed WFBP handoff are specified in [Workflow And Capture](workflow-companion.md).
 
 Modules: `workspace.js` owns wire validation; `toolkit.js` owns pure transforms and
 parsers; `toolkit-ui.js` owns derived canvases; `extras.js` owns browser adapters

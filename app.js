@@ -515,7 +515,8 @@
     return fullURL(hash)
   }
   function fullURL(hash) {
-    const url = new URL(location.href)
+    const base=globalThis.HashPadHost?.shareBaseURL
+    const url = new URL(base ? HashWorkflow.shareBase(base) : location.href)
     url.hash = hash
     return url.href
   }
@@ -1035,7 +1036,7 @@
     if (event.persisted && protection !== 'plain') load()
   })
   if (
-    !globalThis.HashStandaloneExport &&
+    !globalThis.HashStandaloneExport && !globalThis.HashPadHost?.desktop &&
     'serviceWorker' in navigator &&
     ['http:', 'https:'].includes(location.protocol)
   )
@@ -1043,6 +1044,7 @@
       .register('sw.js')
       .catch(() => flash('Offline cache unavailable.'))
   extras = HashExtras.create({
+    copy,
     get: () => (state ? capture() : null),
     wire: () => (state ? wire(capture()) : null),
     bundle: () => bundle,

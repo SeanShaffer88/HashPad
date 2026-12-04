@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "test": "node node_modules/@playwright/test/cli.js test --config tests/playwright.config.cjs",
-    "pretest": "node scripts/build-standalone.cjs && node tests/stage-site.cjs"
+    "pretest": "node scripts/build-clippers.cjs && node scripts/build-standalone.cjs && node tests/stage-site.cjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2"

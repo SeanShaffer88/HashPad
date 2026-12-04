@@ -6,7 +6,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -15,7 +15,32 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node --test tests/ensure-pages-project.test.cjs
-      - run: node node_modules/@playwright/test/cli.js install --with-deps chromium
+      - run: node node_modules/@playwright/test/cli.js install --with-deps chromium firefox
       - run: node tests/stage-site.cjs
       - run: npm test
-      - run: git diff --exit-code -- standalone-shell.js
+      - run: git diff --exit-code -- standalone-shell.js hashpad-clipper.user.js
+  desktop:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - shell: pwsh
+        run: ./desktop/Get-Sdk.ps1 -Destination "$env:RUNNER_TEMP/HashPad-sdk"
+      - shell: pwsh
+        run: cmake -S desktop -B desktop/out -A x64 "-DWEBVIEW2_SDK_DIR=$env:RUNNER_TEMP/HashPad-sdk"
+      - run: cmake --build desktop/out --config Release
+      - run: node scripts/build-clippers.cjs
+      - run: node scripts/build-standalone.cjs
+      - run: node tests/stage-site.cjs
+      - shell: pwsh
+        run: ./desktop/Package.ps1 -Executable desktop/out/Release/HashPadDesktop.exe -SitePath dist -SdkPath "$env:RUNNER_TEMP/HashPad-sdk" -Destination "$env:RUNNER_TEMP/HashPad-Desktop"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HashPad-Desktop-alpha-win-x64
+          path: ${{ runner.temp }}/HashPad-Desktop

@@ -57,3 +57,20 @@ console.log(Board.patchMarkdown(source, parsed.tasks[0].id, {checked: true}));
 ```
 
 Never use its example passphrase for real data. Tests consume the packed artifacts separately; passed commands and browser/security limits are recorded by the project verification report rather than inferred from this example.
+# Workflow And Capture APIs
+
+`HashWorkflow.toWfbp({type,data}, options)` returns Markdown for one active note.
+Options are `title`, `goal`, `context`, `constraints`, `output`, and `verification`.
+It rejects oversized source/sections and uses a fence longer than source fences.
+`HashWorkflow.shareBase(url)` accepts credential-free HTTP(S), removing the fragment.
+
+`HashClipper.bookmarklet('text'|'links', destination)` and
+`HashClipper.userscript(destination)` return self-contained capture scripts.
+`HashClipper.capture(kind, destination, privilegedOpen?)` runs only when explicitly
+called in a page. Without `privilegedOpen`, it reserves a new tab before compression.
+All functions are inert on import. Browser script globals and CommonJS exports
+share the canonical implementation.
+
+Example: `HashWorkflow.toWfbp({type:'note', data:'# Goal\nBuild a parser'})`.
+The UI host supplies state, Vault consent and clipboard adapters; modules own no
+document persistence. `public-assets.json` is the public-site/package allowlist.
