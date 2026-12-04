@@ -1,6 +1,48 @@
 # HashPad
 
-A browser scratchpad based on [Anton Medvedev’s textarea](https://github.com/antonmedv/textarea), using vanilla JavaScript and native browser APIs. No account, backend, analytics, CDN or external runtime requests are required. Two QR scripts ship locally: Nayuki's MIT encoder and jsQR's Apache-2.0 decoder; see [provenance and notices](vendor/README.md). The original MIT [LICENSE](LICENSE) covers this fork's own code.
+**An offline workspace that travels in a URL.**
+
+Write a prompt, compare configs, calculate a budget, organize tasks or inspect data—then share the complete workspace as one compressed link. HashPad runs entirely in your browser, with no account, backend, analytics, external fonts or runtime CDN.
+
+Built with vanilla JavaScript and native browser APIs, based on [Anton Medvedev’s textarea](https://github.com/antonmedv/textarea). The repository keeps its original `textarea` name; the app is **HashPad**.
+
+[Toolkit Guide](docs/toolkit-guide.md) · [Module APIs](docs/modules-api.md) · [Design Contract](docs/expanded-toolkit.md) · [MIT License](LICENSE)
+
+![HashPad's Crimson workspace with the collapsible tools drawer and command search](docs/images/hashpad-workspace.png)
+
+## What You Can Do
+
+| Workflow | Canvas Views |
+| --- | --- |
+| Write And Organize | Note, Markdown, Outline / Mindmap, Checklist / Kanban Board |
+| Compare And Calculate | Side-by-Side Diff, ScratchMath / Calc |
+| Inspect Data | CSV / TSV Grid, JSON Workbench, Regex Lab |
+| Present And Explain | Slides, SVG Flowcharts, Bar / Line Charts |
+
+- **Carry Several Notes:** named tabs bundle specs, checklists and calculations into one URL.
+- **Protect Private Work:** HashVault encrypts the complete workspace with a passphrase using native AES-GCM.
+- **Share Your Way:** edit/view links, QR generation/scanning, clean text and self-contained offline HTML files.
+- **Work Faster:** Ctrl/Cmd+K commands, favorites, blueprint templates, previewable transform recipes and encoding/config/URL/Unicode/date/hash/token tools.
+- **Recover Locally:** explicitly saved Recent/Pinned snapshots, URL-size guidance and cross-tab comparison without automatic overwrite.
+- **Keep The Canvas Clear:** full-viewport content, a collapsible right-hand drawer, and Crimson, Gruvbox or Paper themes.
+
+Plain links are compressed, **not encrypted**. Use HashVault before sharing sensitive content. Read-only mode and expiry hints are presentation aids; they do not restrict access or revoke links.
+
+## Quick Start
+
+Download or clone this repository and open `index.html` in a modern browser. Keep the accompanying files together. No package install or build is required to use the app.
+
+For hosted/PWA use, serve the public files over HTTPS or localhost. A successful visit caches the app for offline use. Download Standalone HTML creates one portable file containing the app and your current workspace; protected files still require the passphrase.
+
+| Shortcut | Action |
+| --- | --- |
+| Ctrl/Cmd+K | Search Commands |
+| Ctrl/Cmd+Backslash | Toggle Tools |
+| Ctrl/Cmd+Z / Shift+Z | Undo / Redo |
+| Left / Right | Previous / Next Slide |
+| Ctrl/Cmd+S | Export Read-Only HTML |
+
+The browser must support native raw-deflate streams. Clipboard, camera, browser storage and Web Crypto availability depend on the browser and security context; see the limits below. Two QR scripts are bundled locally: Nayuki's MIT encoder and jsQR's Apache-2.0 decoder. Their [licenses and provenance](vendor/README.md) ship with the app and standalone exports.
 
 ## Text Views And Portable Workspaces
 
@@ -25,7 +67,7 @@ Save as TXT or read-only Unicode HTML; Ctrl/Cmd+S exports that read-only HTML. D
 
 Cryptography: native SubtleCrypto PBKDF2-HMAC-SHA-256 with 600,000 iterations, a random 16-byte session salt, nonextractable AES-256-GCM key, a fresh random 12-byte IV for every seal, and 128-bit authentication tag. The entire inner document is encrypted **before** compressing the outer wrapper. The protocol authenticates version, view, mode, theme, and fixed crypto parameters. A recognized encrypted link never falls back to editable raw text on authentication/parse failure. Protected titles are generic, including while unlocked. Decrypted clipboard/export operations use explicit labels and confirmation.
 
-Use a strong passphrase: it cannot be recovered. Encryption cannot erase previously shared plaintext URLs, browser history, downloads, screenshots, or clipboard contents. It cannot protect an unlocked page against malicious extensions, compromised scripts/devices, or weak-password guessing. JavaScript reference clearing is best effort, not guaranteed physical memory erasure. Encryption increases URL length; large links may exceed transport limits. This implementation is independently tested, not a security certification. Missing Web Crypto disables Vault with a secure-context message; other views remain usable. Disk crypto availability is browser-dependent.
+Use a strong passphrase: it cannot be recovered. Encryption cannot erase previously shared plaintext URLs, browser history, downloads, screenshots, or clipboard contents. It cannot protect an unlocked page against malicious extensions, compromised scripts/devices, or weak-password guessing. JavaScript reference clearing is best effort, not guaranteed physical memory erasure. Encryption increases URL length; large links may exceed transport limits. Automated tests cover the implementation; this is not a security certification. Missing Web Crypto disables Vault with a secure-context message; other views remain usable. Disk crypto availability is browser-dependent.
 
 ## Wire Format and Compatibility
 

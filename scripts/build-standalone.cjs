@@ -33,10 +33,11 @@ html = html.replace(
       .join('\n') +
     '</body>'
 )
-// Preserve a pristine template before app initialization, including in exported files.
+// Capture inside the app script: the parser has inserted its complete source then.
+// A preceding script would capture a template missing the application on re-export.
 html = html.replace(
   '<script>/* One URL pipeline',
-  '<script>globalThis.HashStandalone="<!DOCTYPE html>\\n"+document.documentElement.outerHTML;</script><script>/* One URL pipeline'
+  '<script>globalThis.HashStandalone="<!DOCTYPE html>\\n"+document.documentElement.outerHTML;\n/* One URL pipeline'
 )
 fs.writeFileSync(
   path.join(root, 'standalone-shell.js'),
