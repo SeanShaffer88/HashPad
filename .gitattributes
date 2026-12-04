@@ -3,3 +3,6 @@ vendor/*LICENSE* -text
 vendor/*.js -whitespace
 vendor/*LICENSE* -whitespace
 standalone-shell.js text eol=lf
+/desktop/downloads/provenance-repack1.json -text whitespace=cr-at-eol
+/desktop/downloads/SHA256SUMS-repack1.txt -text whitespace=cr-at-eol
+/desktop/downloads/RELEASE_NOTES-repack1.md -text whitespace=cr-at-eol
