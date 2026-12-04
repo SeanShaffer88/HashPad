@@ -5,6 +5,8 @@
     ['px', 'length', 1], ['B', 'data', 1], ['byte', 'data', 1], ['bytes', 'data', 1],
     ['kB', 'data', 1000], ['MB', 'data', 1000000], ['GB', 'data', 1000000000],
     ['KiB', 'data', 1024], ['MiB', 'data', 1048576], ['GiB', 'data', 1073741824],
+    ['ms', 'time', .001], ['s', 'time', 1], ['sec', 'time', 1], ['seconds', 'time', 1],
+    ['min', 'time', 60], ['minutes', 'time', 60], ['h', 'time', 3600], ['hours', 'time', 3600], ['d', 'time', 86400], ['days', 'time', 86400],
   ]
   class SheetLimitError extends Error {}
 
@@ -20,7 +22,7 @@
       const rest = source.slice(offset)
       const space = rest.match(/^\s+/)
       if (space) { offset += space[0].length; continue }
-      const number = rest.match(/^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/)
+      const number = rest.match(/^(?:0[xX][\da-fA-F]+|0[bB][01]+|0[oO][0-7]+|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/)
       const identifier = number ? null : rest.match(/^[A-Za-z_][A-Za-z0-9_]*/)
       if (number) tokens.push({type: 'number', value: finite(Number(number[0]))})
       else if (identifier) {
@@ -127,6 +129,12 @@
     if (peek().type === 'name' && peek().value === 'in') {
       take()
       const target = take()
+      const base = {hex:16,binary:2,octal:8,decimal:10}[target.value]
+      if (base) {
+        if (result.dimension || !Number.isSafeInteger(result.value)) fail('Base conversion requires a safe integer without units.')
+        if (peek().type !== 'end') fail('Unexpected token after expression.')
+        return {value:{...result,base},name}
+      }
       const definition = target.type === 'name' ? units.get(target.value) : null
       if (!definition) fail('Unknown conversion unit.')
       if (definition.dimension !== result.dimension) fail('Conversion requires compatible units.')
@@ -151,6 +159,7 @@
     const displayed = value => finite(value.value / (value.unit && value.unit !== '$' ? units.get(value.unit).factor : 1))
     const format = value => {
       const number = displayed(value)
+      if (value.base) return (value.value < 0 ? '-' : '') + ({16:'0x',2:'0b',8:'0o',10:''})[value.base] + Math.abs(value.value).toString(value.base)
       if (value.unit === '$') return '$' + number.toFixed(2)
       const text = Number(number.toPrecision(12)).toString()
       return value.unit ? text + ' ' + value.unit : text

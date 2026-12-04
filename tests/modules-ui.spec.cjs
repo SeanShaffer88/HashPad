@@ -249,7 +249,7 @@ for (const type of ['diff', 'calc', 'board']) {
     const errors = [], remote = []
     page.on('pageerror', error => errors.push(error.message))
     page.on('console', message => { if (['error', 'warning'].includes(message.type())) errors.push(message.text()) })
-    page.on('request', request => { if (!request.url().startsWith('http://127.0.0.1:4173/')) remote.push(request.url()) })
+    page.on('request', request => { if (!request.url().startsWith('http://127.0.0.1:4187/')) remote.push(request.url()) })
     await open(page, type, source)
     for (const width of [320, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 })

@@ -18,3 +18,4 @@ jobs:
       - run: node node_modules/@playwright/test/cli.js install --with-deps chromium
       - run: node tests/stage-site.cjs
       - run: npm test
+      - run: git diff --exit-code -- standalone-shell.js
