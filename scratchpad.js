@@ -104,4 +104,3 @@ const api = {THEMES,TEMPLATES,encodePayload,decodePayload,cleanPrompt,formatLink
 globalThis.Scratchpad = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();
-
