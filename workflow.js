@@ -1,6 +1,6 @@
 /* Portable workflow formatting. No storage, network or agent execution. */
 ;(() => {
-  const PUBLIC_URL = 'https://textarea-my-b9v.pages.dev/'
+  const PUBLIC_URL = 'https://hashpad-c9l.pages.dev/'
   function shareBase(value = PUBLIC_URL) {
     const url = new URL(value)
     if (

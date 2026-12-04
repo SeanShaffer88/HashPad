@@ -4,12 +4,33 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+    inputs:
+      provision_only:
+        description: Verify/create the HashPad project and report its assigned hostname without deploying
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
+  provision:
+    if: github.event_name == 'workflow_dispatch' && inputs.provision_only
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tests/ensure-pages-project.test.cjs
+      - name: Ensure HashPad Project And Report Public Hostname
+        run: node scripts/ensure-pages-project.cjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
   test:
+    if: github.event_name != 'workflow_dispatch' || !inputs.provision_only
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -47,4 +68,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=textarea-my --branch=main
+          command: pages deploy dist --project-name=hashpad --branch=main

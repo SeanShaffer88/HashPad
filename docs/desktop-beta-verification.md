@@ -31,7 +31,7 @@ production certification or broad Windows/runtime compatibility.
 | Real native qualification | 24 groups passed, including 11 malformed CLI cases, all 12 canvases offline, Unicode source, undo, sharing, WFBP, Exit cancel/confirm, reload protection, resize, repeated visibility cycles, tray-recreation notification, hotkey cleanup, single instance, network boundaries, permission denial, native export save/cancel, Vault, multi-note snapshot restart, and a deliberately crashed renderer |
 | Startup/portability faults | 8 groups passed: required script/app folder missing, data path occupied, profile junction rejection and untouched target, unavailable runtime, Unicode/spaced paths, simultaneous isolated copies, and clean empty-session exit |
 | Browser/module regressions | 87 passed, including new Regex/source and canonical desktop exit-state coverage |
-| Provisioning helper | 23 passed |
+| Provisioning helper | 26 passed, including assigned-hostname validation |
 | Dependency audit | No reported advisories in the committed npm lock graph, including dev dependencies; not a universal security certification |
 | Native build | MSVC 19.52.37029, Windows SDK 10.0.28000.0, CMake 4.4.4; Release x64 with static CRT |
 | Static native analysis | Separate `/analyze /EHsc` build passed with no compiler/analysis warnings |
@@ -42,9 +42,16 @@ Qualification ran against installed WebView2 **158.0.4370.45**, Windows build
 to preserve the native download handler; focus emulation permits testing an
 occluded window. Camera denial used a fake media device; no real camera was opened.
 
+The initial candidate's 24 native groups were rerun successfully after the
+installed runtime updated to **158.0.4370.61**. Before publication, the app and
+Windows ZIP were updated to share through **https://hashpad-c9l.pages.dev/**.
+That final build passed all 24 groups again on 158.0.4370.61, plus 87 browser/module
+tests and 26 provisioning-helper tests. The prior candidate remains archived as
+the legacy-URL ZIP; final source and hashes are in the current provenance file.
+
 ## Idle Resources And State
 
-Six samples measured the host plus six profile-matched WebView2 processes, without
+On the initial candidate, six samples measured the host plus six profile-matched WebView2 processes, without
 CDP attached: three hidden and three shown, about five seconds each after warmup.
 CPU counters showed no increment during those intervals; this does **not** prove
 zero idle overhead. Combined working set was approximately **305–343 MiB**; private
