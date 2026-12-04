@@ -628,5 +628,12 @@ test('protected standalone exports and re-exports never embed decrypted note tex
   expect(await fs.readFile(second, 'utf8')).not.toContain(
     'Synthetic private key fixture'
   )
+  const reopened = await browser.newPage()
+  await reopened.goto(pathToFileURL(second).href)
+  await expect(reopened.locator('#vaultPanel')).toBeVisible()
+  await reopened.locator('#vaultUnlockPassphrase').fill('export fixture')
+  await reopened.locator('#vaultUnlock').click()
+  await expect(reopened.locator('#editor')).toHaveValue('Synthetic private key fixture')
+  await reopened.close()
   await local.close()
 })
