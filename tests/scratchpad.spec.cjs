@@ -3,7 +3,7 @@ const { deflateRawSync, inflateRawSync } = require('node:zlib')
 const path = require('node:path')
 const { pathToFileURL } = require('node:url')
 const fs = require('node:fs/promises')
-const screenshotPrefix = process.env.SCREENSHOT_PREFIX || 'textarea'
+const screenshotPrefix = process.env.SCREENSHOT_PREFIX || 'hashpad'
 
 const hash = text => deflateRawSync(Buffer.from(text)).toString('base64url')
 const wire = url => JSON.parse(inflateRawSync(Buffer.from(new URL(url).hash.slice(1), 'base64url')).toString())
@@ -185,7 +185,7 @@ for (const width of [320, 768, 1024, 1440]) {
     page.on('pageerror', error => errors.push(error.message))
     page.on('console', message => { if (['error', 'warning'].includes(message.type())) errors.push(message.text()) })
     page.on('request', request => { if (!request.url().startsWith('http://127.0.0.1:4187/')) remote.push(request.url()) })
-    await ready(page, payload('# A Quiet Scratchpad\n\nGoal: Share a concise blueprint.\n\n[Repository] - https://github.com/SeanShaffer88/textarea'))
+    await ready(page, payload('# A Quiet Scratchpad\n\nGoal: Share a concise blueprint.\n\n[Repository] - https://github.com/SeanShaffer88/HashPad'))
     await expect(page.locator('#drawer')).toBeHidden()
     await page.locator('#drawerToggle').focus()
     await page.keyboard.press('Enter')
@@ -251,7 +251,7 @@ test('legacy presentation styles survive without CSS network loads', async ({ pa
 
 
 test('total URL counter uses exact warning boundaries', async ({ page }) => {
-  const base = 'http://127.0.0.1:4187/textarea/'
+  const base = 'http://127.0.0.1:4187/HashPad/'
   for (const [length, status] of [[1999, 'status-ok'], [2000, 'status-warn'], [6000, 'status-warn'], [6001, 'status-crit']]) {
     const fragment = '!' + 'x'.repeat(length - base.length - 2)
     await ready(page, fragment)
@@ -301,7 +301,7 @@ test('packed manifest assets exist and worker cleanup preserves nested scopes', 
   const manifest = JSON.parse(await fs.readFile(path.resolve(__dirname, '../dist/manifest.json'), 'utf8'))
   for (const icon of manifest.icons) await fs.access(path.resolve(__dirname, '../dist', icon.src))
   expect(manifest.icons.some(icon => icon.sizes === '192x192' && icon.type === 'image/png')).toBe(true)
-  const scope = 'https://example.invalid/textarea/'
+  const scope = 'https://example.invalid/HashPad/'
   const old = 'hashpad-' + scope + '|old'
   const nested = 'hashpad-' + scope + 'other/|old'
   const deleted = []

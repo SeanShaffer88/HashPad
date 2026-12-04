@@ -1,5 +1,5 @@
 {
-  "name": "textarea",
+  "name": "hashpad",
   "private": true,
   "scripts": {
     "test": "node node_modules/@playwright/test/cli.js test --config tests/playwright.config.cjs",

@@ -4,7 +4,7 @@ const THEMES = ['crimson', 'gruvbox', 'paper']
 const TEMPLATES = {
   prompt: '# AI Prompt Blueprint\n\n## Goal\nState the exact deliverable and target outcome.\n\n## Context\nDescribe the environment and relevant background.\n\n## Constraints\n- Hard rules / exclusions:\n\n## Output Format\nSpecify the sections, files, or code format.\n',
   blueprint: '# Project Blueprint\n\n## Goal\n\n## Context\n\n## Constraints\n\n## Output Format\n\n## Verification\n',
-  links: '# Link Bundle\n\n[Repository] - https://github.com/SeanShaffer88/textarea\n[Documentation] - https://example.com\n',
+  links: '# Link Bundle\n\n[Repository] - https://github.com/SeanShaffer88/HashPad\n[Documentation] - https://example.com\n',
   spec: '# Bug / Audit Spec\n\n## Target\nComponent or module name\n\n## Expected Behavior\n\n## Actual Behavior\n\n## Verification Steps\n1. Check edge cases and empty inputs.\n2. Verify offline and URL round trips.\n3. Confirm the expected result.\n',
   snippet: '# Snippet / Regex / JSON\n\n## Context\n\n## Snippet\n\n## Expected Output\n',
 }
