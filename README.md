@@ -1,5 +1,14 @@
 # HashPad
 
+Make notes, diffs, and small workspaces you can share in a link. Runs in your browser or from the Windows tray.
+
+The Windows download is a beta. Share links only with people you trust. See below for how to use encryption for private workspaces.
+
+[Download and release notes](https://github.com/SeanShaffer88/HashPad/releases/tag/v0.1.0-beta.1)
+
+<details>
+<summary>Full guide and reference</summary>
+
 **An offline workspace that travels in a URL.**
 
 Write a prompt, compare configs, calculate a budget, organize tasks or inspect data—then share the complete workspace as one compressed link. HashPad runs entirely in your browser, with no account, backend, analytics, external fonts or runtime CDN.
@@ -113,3 +122,5 @@ Tools → **Workflow & Capture** offers **Copy As WFBP** and **Agent Handoff**. 
 The optional [Windows x64 tray companion](desktop/README.md) hosts the complete bundled app offline. [Download the portable Windows beta](https://github.com/SeanShaffer88/HashPad/releases/download/v0.1.0-beta.1/HashPad-Desktop-0.1.0-beta.1-repack1-win-x64.zip), extract it into a writable folder, then open `HashPadDesktop.exe`. Close hides; Exit warns before discarding work; Ctrl+Alt+H is optional and temporary. Renderer recovery restores the last sealed URL. Public share links work outside the native host. Version 0.1.0-beta.1 is unsigned and requires an installed Microsoft Edge WebView2 Runtime. Read the [beta qualification results and limits](docs/desktop-beta-verification.md). App-owned state stays beside the executable; Microsoft runtime diagnostics remain governed by Windows policy. The web app needs no WebView2 installation.
 
 Deployment requires the owner’s configured Cloudflare account ID and scoped Pages Edit token in GitHub Secrets. The Actions helper verifies `hashpad` with production branch `main`, creates it only after the exact project-not-found response, and fails safely on other errors without logging credentials or API response bodies.
+
+</details>
