@@ -2,12 +2,40 @@
 
 Make notes, diffs, and small workspaces you can share in a link. Runs in your browser or from the Windows tray.
 
+**On this page:** [Start here](#start-here) · [Screenshots](#screenshots) · [Guide](#help-and-reference)
+
+## Start here
+
 The Windows download is a beta. Share links only with people you trust. See below for how to use encryption for private workspaces.
 
 [Open HashPad in your browser](https://hashpad-c9l.pages.dev/) · [Download the current Windows beta ZIP](https://github.com/SeanShaffer88/HashPad/releases/download/v0.1.0-beta.1/HashPad-Desktop-0.1.0-beta.1-repack1-win-x64.zip)
 
+## Quick Start
+
+Download or clone this repository and open `index.html` in a modern browser. Keep the accompanying files together. No package install or build is required to use the app.
+
+For hosted/PWA use, serve the public files over HTTPS or localhost. A successful visit caches the app for offline use. Download Standalone HTML creates one portable file containing the app and your current workspace; protected files still require the passphrase.
+
+| Shortcut | Action |
+| --- | --- |
+| Ctrl/Cmd+K | Search Commands |
+| Ctrl/Cmd+Backslash | Toggle Tools |
+| Ctrl/Cmd+Z / Shift+Z | Undo / Redo |
+| Left / Right | Previous / Next Slide |
+| Ctrl/Cmd+S | Export Read-Only HTML |
+
+The browser must support native raw-deflate streams. Clipboard, camera, browser storage and Web Crypto availability depend on the browser and security context; see the limits below. Two QR scripts are bundled locally: Nayuki's MIT encoder and jsQR's Apache-2.0 decoder. Their [licenses and provenance](vendor/README.md) ship with the app and standalone exports.
+
+## Screenshots
+
+![HashPad workspace](docs/images/hashpad-workspace.png)
+
+Browser workspace. The Windows beta has a separate download.
+
+## Help and reference
+
 <details>
-<summary>Full guide and reference</summary>
+<summary>Usage and troubleshooting</summary>
 
 **An offline workspace that travels in a URL.**
 
@@ -58,22 +86,6 @@ The live app remains at https://hashpad-c9l.pages.dev/.
 
 Plain links are compressed, **not encrypted**. Use HashVault before sharing sensitive content. Read-only mode and expiry hints are presentation aids; they do not restrict access or revoke links.
 
-## Quick Start
-
-Download or clone this repository and open `index.html` in a modern browser. Keep the accompanying files together. No package install or build is required to use the app.
-
-For hosted/PWA use, serve the public files over HTTPS or localhost. A successful visit caches the app for offline use. Download Standalone HTML creates one portable file containing the app and your current workspace; protected files still require the passphrase.
-
-| Shortcut | Action |
-| --- | --- |
-| Ctrl/Cmd+K | Search Commands |
-| Ctrl/Cmd+Backslash | Toggle Tools |
-| Ctrl/Cmd+Z / Shift+Z | Undo / Redo |
-| Left / Right | Previous / Next Slide |
-| Ctrl/Cmd+S | Export Read-Only HTML |
-
-The browser must support native raw-deflate streams. Clipboard, camera, browser storage and Web Crypto availability depend on the browser and security context; see the limits below. Two QR scripts are bundled locally: Nayuki's MIT encoder and jsQR's Apache-2.0 decoder. Their [licenses and provenance](vendor/README.md) ship with the app and standalone exports.
-
 ## Text Views And Portable Workspaces
 
 Open `index.html` from disk or serve the public assets over HTTPS/localhost. Open Tools or press Ctrl/Cmd+Backslash. Choose from twelve views of the active note's **one shared text buffer**; switching views preserves source. Add named notes to bundle a spec, checklist and budget in one URL (32 notes maximum). Share links include all bundled notes. Ctrl/Cmd+K searches commands; stars store favorite command names locally. See the [expanded toolkit guide](docs/toolkit-guide.md) for new canvases, text tools, QR, snapshots and standalone exports.
@@ -99,14 +111,6 @@ Cryptography: native SubtleCrypto PBKDF2-HMAC-SHA-256 with 600,000 iterations, a
 
 Use a strong passphrase: it cannot be recovered. Encryption cannot erase previously shared plaintext URLs, browser history, downloads, screenshots, or clipboard contents. It cannot protect an unlocked page against malicious extensions, compromised scripts/devices, or weak-password guessing. JavaScript reference clearing is best effort, not guaranteed physical memory erasure. Encryption increases URL length; large links may exceed transport limits. Automated tests cover the implementation; this is not a security certification. Missing Web Crypto disables Vault with a secure-context message; other views remain usable. Disk crypto availability is browser-dependent.
 
-## Wire Format and Compatibility
-
-Single-note documents use UTF-8 JSON `{v:2,type,mode:"edit"|"view",theme:"crimson"|"gruvbox"|"paper",enc:false,data:string}`, raw deflate, and unpadded URL-safe Base64. `type` is one of the twelve views in the toolkit guide. Bundles use `{v:3,type:"workspace",mode,theme,enc:false,data:{id,active,notes:[{id,title,type,data}]}}`; `active` is a zero-based index. No derived results are serialized. Current HashPad reads older v1/v2 links; older versions cannot read new types or bundles.
-
-Vault links use `#vault1.` followed by compressed JSON with the same metadata, `enc:true`, and `data:{salt,iv,ciphertext}`. Binary fields are unpadded base64url. AAD is UTF-8 `JSON.stringify(['HashVault',v,type,mode,theme,'PBKDF2-SHA256',600000,'AES-GCM-256',128])`. Version 2 retains original AAD; version 3 encrypts the complete bundle. Authenticated inner metadata must match the outer wrapper.
-
-Existing v1 textarea envelopes, compressed text/NUL/style, literal JSON notes, and raw fragment text import into Note. Imported styles pass a presentation-only CSS allowlist; resource-loading declarations are excluded. The exact v2 format persists text/theme, not legacy custom inline CSS. Nonversioned malformed compression falls back to safe raw text; recognized invalid/encrypted versioned data does not silently become a note. Encoded inputs are limited to 2,000,000 characters; ordinary documents/inner plaintext to 4 MB; encrypted outer JSON to 6 MB, all with bounded processing.
-
 ## Runtime, Offline, and Modules
 
 The browser must support native raw-deflate CompressionStream/DecompressionStream. Classic scripts and relative paths support direct `file://` opening without a module server. Service workers require HTTPS or localhost and are skipped on disk and in standalone exports. Hosted visits cache the public shell offline; cleanup preserves unrelated/nested app caches. Only explicitly saved snapshots persist documents in IndexedDB. Command favorites store command names in localStorage. Keys and passphrases are never persisted. Storage and camera availability vary by browser/context; failures preserve source.
@@ -122,5 +126,18 @@ Tools → **Workflow & Capture** offers **Copy As WFBP** and **Agent Handoff**. 
 The optional [Windows x64 tray companion](desktop/README.md) hosts the complete bundled app offline. [Download the portable Windows beta](https://github.com/SeanShaffer88/HashPad/releases/download/v0.1.0-beta.1/HashPad-Desktop-0.1.0-beta.1-repack1-win-x64.zip), extract it into a writable folder, then open `HashPadDesktop.exe`. Close hides; Exit warns before discarding work; Ctrl+Alt+H is optional and temporary. Renderer recovery restores the last sealed URL. Public share links work outside the native host. Version 0.1.0-beta.1 is unsigned and requires an installed Microsoft Edge WebView2 Runtime. Read the [beta qualification results and limits](docs/desktop-beta-verification.md). App-owned state stays beside the executable; Microsoft runtime diagnostics remain governed by Windows policy. The web app needs no WebView2 installation.
 
 Deployment requires the owner’s configured Cloudflare account ID and scoped Pages Edit token in GitHub Secrets. The Actions helper verifies `hashpad` with production branch `main`, creates it only after the exact project-not-found response, and fails safely on other errors without logging credentials or API response bodies.
+
+</details>
+
+<details>
+<summary>Build, tests and automation</summary>
+
+## Wire Format and Compatibility
+
+Single-note documents use UTF-8 JSON `{v:2,type,mode:"edit"|"view",theme:"crimson"|"gruvbox"|"paper",enc:false,data:string}`, raw deflate, and unpadded URL-safe Base64. `type` is one of the twelve views in the toolkit guide. Bundles use `{v:3,type:"workspace",mode,theme,enc:false,data:{id,active,notes:[{id,title,type,data}]}}`; `active` is a zero-based index. No derived results are serialized. Current HashPad reads older v1/v2 links; older versions cannot read new types or bundles.
+
+Vault links use `#vault1.` followed by compressed JSON with the same metadata, `enc:true`, and `data:{salt,iv,ciphertext}`. Binary fields are unpadded base64url. AAD is UTF-8 `JSON.stringify(['HashVault',v,type,mode,theme,'PBKDF2-SHA256',600000,'AES-GCM-256',128])`. Version 2 retains original AAD; version 3 encrypts the complete bundle. Authenticated inner metadata must match the outer wrapper.
+
+Existing v1 textarea envelopes, compressed text/NUL/style, literal JSON notes, and raw fragment text import into Note. Imported styles pass a presentation-only CSS allowlist; resource-loading declarations are excluded. The exact v2 format persists text/theme, not legacy custom inline CSS. Nonversioned malformed compression falls back to safe raw text; recognized invalid/encrypted versioned data does not silently become a note. Encoded inputs are limited to 2,000,000 characters; ordinary documents/inner plaintext to 4 MB; encrypted outer JSON to 6 MB, all with bounded processing.
 
 </details>
