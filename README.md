@@ -4,7 +4,7 @@ Make notes, diffs, and small workspaces you can share in a link. Runs in your br
 
 The Windows download is a beta. Share links only with people you trust. See below for how to use encryption for private workspaces.
 
-[Download and release notes](https://github.com/SeanShaffer88/HashPad/releases/tag/v0.1.0-beta.1)
+[Open HashPad in your browser](https://hashpad-c9l.pages.dev/) · [Download the current Windows beta ZIP](https://github.com/SeanShaffer88/HashPad/releases/download/v0.1.0-beta.1/HashPad-Desktop-0.1.0-beta.1-repack1-win-x64.zip)
 
 <details>
 <summary>Full guide and reference</summary>
