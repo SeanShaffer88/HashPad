@@ -40,12 +40,15 @@ The executable is 409,600 bytes, SHA256
 `37ee711af4800c61fe31581cdce480a42ba8abbc1152603a595177ca26484f0d`.
 The [provenance](provenance.json) and [checksum file](SHA256SUMS.txt) bind this
 download to its exact source and verification scope. The [GitHub prerelease](https://github.com/SeanShaffer88/HashPad/releases/tag/v0.1.0-beta.1)
-provides the ZIP, release notes and release-specific checksums. The repository copy
-remains available for source/artifact comparison. This is not a signed installer.
+provides the ZIP, release notes and release-specific checksums. Binary archives
+live only on the Releases page. This folder keeps only checksums and provenance
+records. This is not a signed installer.
 
-The previous [alpha archive](HashPad-Desktop-alpha-win-x64.zip) remains available
-for historical comparison, with its original [provenance](provenance-alpha.json).
-The [pre-branding beta candidate](HashPad-Desktop-0.1.0-beta.1-legacy-url-win-x64.zip)
-and its [provenance](provenance-legacy-url.json) retain the previous share address
-for reproducibility; use the current release ZIP for HashPad-branded links.
+The previous alpha archive remains available from the
+[GitHub Releases page](https://github.com/SeanShaffer88/HashPad/releases) for
+historical comparison, with its original [provenance](provenance-alpha.json).
+The pre-branding beta candidate and its [provenance](provenance-legacy-url.json)
+retain the previous share address for reproducibility. The candidate archive
+lives on the [GitHub Releases page](https://github.com/SeanShaffer88/HashPad/releases).
+Use the current release ZIP for HashPad-branded links.
 Use the beta release for testing the fixes described in the qualification report.
