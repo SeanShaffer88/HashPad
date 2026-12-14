@@ -185,8 +185,7 @@
     let source = '',
       view = false,
       root = null,
-      cleanup = () => {},
-      epoch = 0
+      cleanup = () => {}
     const button = (name, fn, mutates = false) => {
       const b = el('button', name, 'tool-btn')
       b.disabled = mutates && view
@@ -769,7 +768,6 @@
     function render(doc, pane) {
       cleanup()
       cleanup = () => {}
-      ++epoch
       source = doc.data
       view = doc.mode === 'view'
       root = pane
@@ -797,7 +795,6 @@
         cleanup()
         cleanup = () => {}
         source = ''
-        ++epoch
       },
       disable(value) {
         if (root)

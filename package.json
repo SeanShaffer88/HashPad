@@ -2,10 +2,19 @@
   "name": "hashpad",
   "private": true,
   "scripts": {
+    "lint": "eslint .",
+    "format:check": "prettier --check app.js extras.js autolock.js viewer.js snapshots.js toolkit.js toolkit-ui.js workflow.js workflow-ui.js workspace.js clipper.js",
+    "format": "prettier --write app.js extras.js autolock.js viewer.js snapshots.js toolkit.js toolkit-ui.js workflow.js workflow-ui.js workspace.js clipper.js",
+    "typecheck": "tsc -p jsconfig.json",
+    "test:unit": "node --test tests/unit/*.test.cjs tests/ensure-pages-project.test.cjs",
     "test": "node node_modules/@playwright/test/cli.js test --config tests/playwright.config.cjs",
-    "pretest": "node scripts/build-clippers.cjs && node scripts/build-standalone.cjs && node tests/stage-site.cjs"
+    "pretest": "node scripts/build-clippers.cjs && node scripts/build-standalone.cjs && node tests/stage-site.cjs",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test:unit"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2"
+    "@playwright/test": "1.65.2",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
   }
 }

@@ -3,3 +3,6 @@ test-results/
 playwright-report/
 dist/
 desktop/out/
+# Binary downloads live on the GitHub Releases page, never in the tree.
+desktop/downloads/*.zip
+desktop/downloads/*.exe

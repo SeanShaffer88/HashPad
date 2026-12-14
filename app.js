@@ -26,6 +26,12 @@
   let undoHistory = [''],
     at = 0,
     legacyStyle = ''
+  const autoLock = HashAutoLock.create({
+    choice: HashAutoLock.loadChoice(globalThis.localStorage),
+    onLock: () => {
+      void lock()
+    }
+  })
   const oldUI = ModulesUI.create({
       changed,
       notify: flash,
@@ -285,59 +291,6 @@
       ? `${first.slice(2).trim()} — HashPad`
       : 'HashPad — Stateless URL Scratchpad'
   }
-  function safeStyle(css) {
-    const allowed = new Set([
-      'color',
-      'background-color',
-      'font',
-      'font-family',
-      'font-size',
-      'font-style',
-      'font-weight',
-      'line-height',
-      'letter-spacing',
-      'word-spacing',
-      'text-align',
-      'text-decoration',
-      'text-transform',
-      'padding',
-      'padding-top',
-      'padding-right',
-      'padding-bottom',
-      'padding-left',
-      'tab-size',
-      'white-space'
-    ])
-    const parsed = document.createElement('span').style,
-      safe = document.createElement('span').style
-    parsed.cssText = css
-    for (const property of parsed)
-      if (
-        allowed.has(property) &&
-        !/(?:url\s*\(|image-set\s*\(|var\s*\(|attr\s*\(|\\)/i.test(
-          parsed.getPropertyValue(property)
-        )
-      )
-        safe.setProperty(property, parsed.getPropertyValue(property))
-    return safe.cssText
-  }
-  function renderViewer(text) {
-    viewer.replaceChildren()
-    const pattern = /https?:\/\/[^\s<>"'`]+/gi
-    let end = 0
-    for (const match of text.matchAll(pattern)) {
-      viewer.append(document.createTextNode(text.slice(end, match.index)))
-      const link = document.createElement('a')
-      link.textContent = match[0]
-      link.href = match[0]
-      link.target = '_blank'
-      link.rel = 'noopener noreferrer'
-      link.className = 'bundle-link'
-      viewer.append(link)
-      end = match.index + match[0].length
-    }
-    viewer.append(document.createTextNode(text.slice(end)))
-  }
   function plainText(doc = state) {
     return doc
       ? doc === state && doc.type === 'note'
@@ -393,6 +346,7 @@
       : protection === 'unlocked'
         ? 'Unlocked · Encrypted Links'
         : 'Unprotected'
+    $('vaultAutoLock').disabled = busy || protection !== 'unlocked'
     if (!globalThis.crypto?.subtle) {
       $('vaultProtect').disabled = true
       $('vaultStatus').textContent =
@@ -437,10 +391,12 @@
     viewer.hidden = state.type !== 'note' || state.mode !== 'view'
     editor.value = state.type === 'note' ? state.data : ''
     editor.readOnly = state.mode === 'view'
-    editor.style.cssText = state.type === 'note' ? safeStyle(legacyStyle) : ''
+    editor.style.cssText =
+      state.type === 'note' ? HashViewer.safeStyle(legacyStyle) : ''
     viewer.style.cssText = editor.style.cssText
     viewer.replaceChildren()
-    if (state.type === 'note' && state.mode === 'view') renderViewer(state.data)
+    if (state.type === 'note' && state.mode === 'view')
+      HashViewer.render(viewer, state.data)
     ui.render(state)
     document.querySelectorAll('[data-theme-val]').forEach((button) => {
       const active = button.dataset.themeVal === state.theme
@@ -537,6 +493,7 @@
     if (busy || protection === 'locked' || !state || state.mode === 'view')
       return
     ++revision
+    noteActivity()
     if (state.type === 'note') {
       state.data = editor.value
       record(editor.value)
@@ -676,6 +633,15 @@
       }
     }
   }
+  function applyAutoLock() {
+    const select = $('vaultAutoLock')
+    if (select) select.value = String(autoLock.choice)
+    if (protection === 'unlocked') autoLock.arm()
+    else autoLock.disarm()
+  }
+  function noteActivity() {
+    if (protection === 'unlocked') autoLock.activity()
+  }
   async function protect() {
     if (busy || protection !== 'plain') return
     const pass = $('vaultPassphrase').value,
@@ -698,6 +664,7 @@
       commit(hash)
       setBusy(false)
       $('vaultDialog').close()
+      applyAutoLock()
       render()
       await copy(fullURL(hash), 'Encrypted link copied')
       flash('Protected. Earlier plaintext links cannot be erased.')
@@ -725,6 +692,7 @@
       undoHistory = [state.data]
       at = 0
       setBusy(false)
+      applyAutoLock()
       render()
       flash('Unlocked')
     } catch {
@@ -743,6 +711,7 @@
       const hash = await hashFor(capture(), key)
       if (!current(version)) return
       commit(hash)
+      autoLock.disarm()
       lockedHash = hash
       scrub()
       protection = 'locked'
@@ -773,6 +742,7 @@
       state = doc
       session = null
       protection = 'plain'
+      autoLock.disarm()
       commit(hash)
       setBusy(false)
       render()
@@ -850,7 +820,8 @@
       doc.head.append(style)
       const pre = doc.createElement('pre')
       pre.textContent = content
-      pre.style.cssText = state.type === 'note' ? safeStyle(legacyStyle) : ''
+      pre.style.cssText =
+        state.type === 'note' ? HashViewer.safeStyle(legacyStyle) : ''
       doc.body.append(pre)
       content = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML
       mime = 'text/html;charset=utf-8'
@@ -1016,6 +987,18 @@
       $('vaultConfirm').value = ''
     }
   })
+  $('vaultAutoLock').addEventListener('change', (event) => {
+    autoLock.setChoice(
+      HashAutoLock.saveChoice(globalThis.localStorage, event.target.value)
+    )
+    if (protection === 'unlocked') autoLock.arm()
+    flash(
+      autoLock.choice
+        ? 'Auto-Lock on. Idle time will lock this workspace.'
+        : 'Auto-Lock off.'
+    )
+  })
+  document.addEventListener('pointerdown', noteActivity)
   $('vaultUnlock').addEventListener('click', unlock)
   $('vaultLock').addEventListener('click', lock)
   $('vaultRemove').addEventListener('click', removeProtection)
@@ -1080,10 +1063,10 @@
       value: () =>
         Boolean(
           busy ||
-            protection !== 'plain' ||
-            state?.data ||
-            bundle?.notes.length > 1 ||
-            bundle?.notes.some((note) => note.data)
+          protection !== 'plain' ||
+          state?.data ||
+          bundle?.notes.length > 1 ||
+          bundle?.notes.some((note) => note.data)
         )
     })
   load()

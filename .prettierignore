@@ -1,0 +1,6 @@
+node_modules/
+dist/
+standalone-shell.js
+hashpad-clipper.user.js
+vendor/
+package-lock.json

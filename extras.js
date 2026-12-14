@@ -7,45 +7,6 @@
       if (cls) n.className = cls
       return n
     }
-  function database() {
-    return new Promise((resolve, reject) => {
-      if (!globalThis.indexedDB) {
-        reject(Error('Local snapshots are unavailable in this browser.'))
-        return
-      }
-      const req = indexedDB.open('hashpad-snapshots', 1)
-      req.onupgradeneeded = () =>
-        req.result.createObjectStore('snapshots', { keyPath: 'id' })
-      req.onsuccess = () => resolve(req.result)
-      req.onerror = () => reject(Error('Could not open local snapshots.'))
-      req.onblocked = () =>
-        reject(Error('Snapshot database is blocked by another tab.'))
-    })
-  }
-  async function store(action, value) {
-    const db = await database()
-    try {
-      return await new Promise((resolve, reject) => {
-        const tx = db.transaction(
-            'snapshots',
-            action === 'list' ? 'readonly' : 'readwrite'
-          ),
-          table = tx.objectStore('snapshots')
-        let req
-        if (action === 'list') req = table.getAll()
-        else if (action === 'put') req = table.put(value)
-        else req = table.delete(value)
-        let result
-        req.onsuccess = () => (result = req.result)
-        tx.oncomplete = () => resolve(result)
-        tx.onerror = () =>
-          reject(Error('Snapshot storage failed or quota is full.'))
-        tx.onabort = () => reject(Error('Snapshot storage was cancelled.'))
-      })
-    } finally {
-      db.close()
-    }
-  }
   const labels = {
     note: 'Note',
     diff: 'Diff',
@@ -77,8 +38,7 @@
       stream = null,
       raf = 0,
       scanned = '',
-      navigating = false,
-      activeInput = null
+      navigating = false
     const tabId =
         globalThis.crypto?.randomUUID?.() || String(Date.now()) + Math.random(),
       favorites = new Set()
@@ -118,7 +78,6 @@
         d.querySelectorAll('textarea,input').forEach((n) => (n.value = ''))
         d.remove()
         d.cleanup?.()
-        activeInput = null
       }
       return d
     }
@@ -185,12 +144,8 @@
       tabActions,
       true
     )
-    const commandsSection = section('Commands'),
-      searchButton = action(
-        'Commands · Ctrl+K',
-        () => palette(),
-        commandsSection
-      )
+    const commandsSection = section('Commands')
+    action('Commands · Ctrl+K', () => palette(), commandsSection)
     tabActions.after(commandsSection)
     const recovery = section('Local Recovery'),
       overflow = el(
@@ -242,7 +197,7 @@
       )
     }
     const tools = section('Text Workbench')
-    const workflow = WorkflowUI.create({...host,download})
+    const workflow = WorkflowUI.create({ ...host, download })
     for (const name of [
       'Transform Recipe',
       'Template Builder',
@@ -267,14 +222,14 @@
         )
       )
         return
-      const all = await store('list')
+      const all = await HashSnapshots.store('list')
       if (all.length >= 100)
         throw Error(
           'Snapshot limit: delete an older snapshot first (100 maximum).'
         )
       if (new TextEncoder().encode(url).length > 2000000)
         throw Error('Snapshot is too large. Export standalone HTML instead.')
-      await store('put', {
+      await HashSnapshots.store('put', {
         id:
           globalThis.crypto?.randomUUID?.() ||
           String(Date.now()) + Math.random(),
@@ -295,7 +250,7 @@
     }
     async function listSnapshots() {
       try {
-        const items = await store('list')
+        const items = await HashSnapshots.store('list')
         recentList.replaceChildren()
         for (const item of items.sort(
           (a, b) => Number(b.pinned) - Number(a.pinned) || b.time - a.time
@@ -323,7 +278,7 @@
             item.pinned ? 'Unpin' : 'Pin',
             async () => {
               item.pinned = !item.pinned
-              await store('put', item)
+              await HashSnapshots.store('put', item)
               listSnapshots()
             },
             row
@@ -332,7 +287,7 @@
             'Delete',
             async () => {
               if (confirm('Delete this local snapshot?')) {
-                await store('delete', item.id)
+                await HashSnapshots.store('delete', item.id)
                 listSnapshots()
               }
             },
@@ -353,7 +308,7 @@
         throw Error('Standalone shell is unavailable. Refresh the app.')
       const doc = new DOMParser().parseFromString(shell, 'text/html')
       doc.getElementById('export-state').textContent =
-        `globalThis.HashPadHost={shareBaseURL:${JSON.stringify(['http:','https:'].includes(new URL(url).protocol)?HashWorkflow.shareBase(url):HashWorkflow.PUBLIC_URL)}};globalThis.HashStandaloneExport=true;if(!location.hash)history.replaceState(null,'',${JSON.stringify(hash)});`
+        `globalThis.HashPadHost={shareBaseURL:${JSON.stringify(['http:', 'https:'].includes(new URL(url).protocol) ? HashWorkflow.shareBase(url) : HashWorkflow.PUBLIC_URL)}};globalThis.HashStandaloneExport=true;if(!location.hash)history.replaceState(null,'',${JSON.stringify(hash)});`
       download(
         '<!DOCTYPE html>\n' + doc.documentElement.outerHTML,
         'HashPad-standalone.html',
@@ -529,7 +484,6 @@
         if (apply) apply.disabled = host.get()?.mode === 'view' || !applyAllowed
       }
       const input = textInput(d, 'Input', source, true)
-      activeInput = input
       let run
       if (name === 'Transform Recipe') {
         const steps = textInput(
@@ -1128,5 +1082,5 @@
     })
     return { render, updated, scrub, guardNavigation, exportSVG }
   }
-  globalThis.HashExtras = { create, store }
+  globalThis.HashExtras = { create, store: HashSnapshots.store }
 })()
