@@ -67,6 +67,26 @@ Required features:
 
 Browser workspace. The Windows beta has a separate download.
 
+![Note view with the Tools panel open](docs/images/hashpad-note-tools.png)
+
+Note view with the Tools panel open. The Share & Copy stack shows the Auto-Lock setting.
+
+![Note view with the Tools panel closed](docs/images/hashpad-note.png)
+
+Note view with the Tools panel closed.
+
+![Diff view](docs/images/hashpad-diff.png)
+
+Diff view. Two texts sit side by side.
+
+![Calc view](docs/images/hashpad-calc.png)
+
+Calc view. Each line gives one result.
+
+![Board view](docs/images/hashpad-board.png)
+
+Board view. Tasks come from plain Markdown checkboxes.
+
 ## Help and reference
 
 <details>
