@@ -1,8 +1,7 @@
 const { test, expect } = require('@playwright/test')
 const { deflateRawSync, inflateRawSync } = require('node:zlib')
 const { pathToFileURL } = require('node:url')
-const path = require('node:path'),
-  fs = require('node:fs/promises')
+const fs = require('node:fs/promises')
 const Tools = require('../dist/toolkit.js'),
   Workspace = require('../dist/workspace.js'),
   Vault = require('../dist/vault.js')
