@@ -16,6 +16,19 @@ The native executable remains version **0.1.0-beta.1**, byte-identical to the or
 beta; no native rebuild or new native qualification is implied. Original archives,
 their provenance, and the existing beta tag remain unchanged.
 
+## SmartScreen
+
+This build is unsigned. No code-signing certificate exists for this project. Windows SmartScreen can warn on the first run.
+
+1. Download the ZIP from the [Releases page](https://github.com/SeanShaffer88/HashPad/releases) only.
+2. Compare the file hash with the [checksums and provenance](downloads/README.md) record.
+3. Extract the full ZIP. Open `HashPadDesktop.exe`.
+4. If SmartScreen shows a warning, click **More info**.
+5. Check the file name. Click **Run anyway** only when the name and the hash match.
+6. Never turn SmartScreen off.
+
+Binary downloads live on the Releases page only. This tree keeps checksums and provenance records only.
+
 ## Use
 
 Keep `HashPadDesktop.exe` beside its `app` folder and notices. Open it to show
