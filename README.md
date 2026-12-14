@@ -10,6 +10,22 @@ The Windows download is a beta. Share links only with people you trust. See belo
 
 [Open HashPad in your browser](https://hashpad-c9l.pages.dev/) · [Download the current Windows beta ZIP](https://github.com/SeanShaffer88/HashPad/releases/download/v0.1.0-beta.1/HashPad-Desktop-0.1.0-beta.1-repack1-win-x64.zip)
 
+## Windows Download And SmartScreen
+
+The Windows build is unsigned. No code-signing certificate exists for this project. Windows SmartScreen can warn on the first run. The warning is expected for an unsigned beta.
+
+Use these steps:
+
+1. Download the ZIP from the [Releases page](https://github.com/SeanShaffer88/HashPad/releases) only.
+2. Check the file hash. The [checksums and provenance](desktop/downloads/README.md) page gives the exact hash. Run `Get-FileHash` in PowerShell and compare the values.
+3. Extract the full ZIP into a writable folder.
+4. Open `HashPadDesktop.exe`.
+5. If SmartScreen shows a warning, click **More info**.
+6. Check the file name. Click **Run anyway** only when the name and the hash match this page.
+7. Never turn SmartScreen off. The steps above apply to this one file only.
+
+Binary downloads live on the Releases page only. The repository tree keeps checksums and provenance records only.
+
 ## Quick Start
 
 Download or clone this repository and open `index.html` in a modern browser. Keep the accompanying files together. No package install or build is required to use the app.
@@ -25,6 +41,25 @@ For hosted/PWA use, serve the public files over HTTPS or localhost. A successful
 | Ctrl/Cmd+S | Export Read-Only HTML |
 
 The browser must support native raw-deflate streams. Clipboard, camera, browser storage and Web Crypto availability depend on the browser and security context; see the limits below. Two QR scripts are bundled locally: Nayuki's MIT encoder and jsQR's Apache-2.0 decoder. Their [licenses and provenance](vendor/README.md) ship with the app and standalone exports.
+
+## Browser Support
+
+HashPad needs a current browser. The app checks no version number. It uses the features below. A browser without a required feature cannot open share links.
+
+| Browser | Support | Notes |
+| --- | --- | --- |
+| Chrome and Edge | Current and previous version | Full support. These browsers ship each required feature. |
+| Firefox | Current and previous version | Full support. These browsers ship each required feature. |
+| Safari | Current and previous version | Full support on current systems. Old Safari versions lack raw-deflate streams. Share links fail in those versions. |
+| Other Chromium browsers | Current version | The app should work. The project does not test each one. |
+
+Required features:
+
+- `CompressionStream` and `DecompressionStream` with the `deflate-raw` format. Share links and HashVault need these streams.
+- Web Crypto (`crypto.subtle`). HashVault needs it. A secure context is required: HTTPS, localhost, `file://`, or the Windows tray build.
+- IndexedDB. Local snapshots need it. The app works without it. Snapshots then stay off.
+- Service workers. Offline caching on hosted pages needs one. Service workers need HTTPS or localhost. The app works without one. It then loads from disk or network on each visit.
+- Clipboard, camera, and storage access vary by browser and context. A denied permission keeps the source text safe. The app shows a manual path where one exists.
 
 ## Screenshots
 
@@ -107,6 +142,8 @@ Save as TXT or read-only Unicode HTML; Ctrl/Cmd+S exports that read-only HTML. D
 
 **Lock with Passphrase** in Share & Copy opens a password/confirmation dialog. Protect & Copy Link encrypts the complete current document, replaces the URL with an encrypted link, copies it, and leaves the local workspace unlocked. Every later autosave, view switch, and edit/view share remains encrypted. **Lock Now** first seals the latest text; only after success does it clear plaintext controls, results, undo history, manual-copy fields, and key references. Failure retains recoverable unlocked work. Unlock requires the passphrase again. Remove Protection is an explicit confirmed operation.
 
+**Auto-Lock** in Share & Copy sets an idle time: 1, 5, 15, or 30 minutes. The default is off. Activity resets the timer. At the idle time, the app first seals the latest text, then locks. A failed seal keeps the workspace open and keeps the work. The choice is saved on this computer. No key or passphrase is saved.
+
 Cryptography: native SubtleCrypto PBKDF2-HMAC-SHA-256 with 600,000 iterations, a random 16-byte session salt, nonextractable AES-256-GCM key, a fresh random 12-byte IV for every seal, and 128-bit authentication tag. The entire inner document is encrypted **before** compressing the outer wrapper. The protocol authenticates version, view, mode, theme, and fixed crypto parameters. A recognized encrypted link never falls back to editable raw text on authentication/parse failure. Protected titles are generic, including while unlocked. Decrypted clipboard/export operations use explicit labels and confirmation.
 
 Use a strong passphrase: it cannot be recovered. Encryption cannot erase previously shared plaintext URLs, browser history, downloads, screenshots, or clipboard contents. It cannot protect an unlocked page against malicious extensions, compromised scripts/devices, or weak-password guessing. JavaScript reference clearing is best effort, not guaranteed physical memory erasure. Encryption increases URL length; large links may exceed transport limits. Automated tests cover the implementation; this is not a security certification. Missing Web Crypto disables Vault with a secure-context message; other views remain usable. Disk crypto availability is browser-dependent.
@@ -114,6 +151,8 @@ Use a strong passphrase: it cannot be recovered. Encryption cannot erase previou
 ## Runtime, Offline, and Modules
 
 The browser must support native raw-deflate CompressionStream/DecompressionStream. Classic scripts and relative paths support direct `file://` opening without a module server. Service workers require HTTPS or localhost and are skipped on disk and in standalone exports. Hosted visits cache the public shell offline; cleanup preserves unrelated/nested app caches. Only explicitly saved snapshots persist documents in IndexedDB. Command favorites store command names in localStorage. Keys and passphrases are never persisted. Storage and camera availability vary by browser/context; failures preserve source.
+
+The page sets a strict Content Security Policy. Scripts and styles load from the app files only. Workers can start from the app files or from a local `blob:` worker. The regex tool builds that worker from a local string. The page allows no network connections, no frames, and no objects. A standalone export is one single file. Its embedded copy must run its own inline scripts and styles. That is the one documented exception. The export still allows no network connections. See [SECURITY.md](SECURITY.md).
 
 There is no runtime build step. After source edits, run `node scripts/build-clippers.cjs`, `node scripts/build-standalone.cjs`, then `node tests/stage-site.cjs`; `npm test` runs these automatically. Deploy only the public staged allowlist in `public-assets.json`. Test tooling is dev-only. See [module APIs](docs/modules-api.md), [expansion contract](docs/expanded-toolkit.md), `package.json`, and `tests/` for checks and limits.
 

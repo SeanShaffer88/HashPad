@@ -1,7 +1,7 @@
 // Cache only this app's public shell. Document text remains in the URL fragment.
 const CACHE_PREFIX = 'hashpad-' + self.registration.scope + '|'
-const CACHE_NAME = CACHE_PREFIX + '2026-12-04-hashpad-repo'
-const ASSETS = ['./', './index.html', './scratchpad.css', './modules.css', './scratchpad.js', './board.js', './diff.js', './calc.js', './workspace.js', './vault.js', './modules-ui.js', './app.js', './workflow.js', './clipper.js', './workflow-ui.js', './hashpad-clipper.user.js', './toolkit.js', './toolkit-ui.js', './extras.js', './toolkit.css', './standalone-shell.js', './vendor/qrcodegen.js', './vendor/jsQR.js', './vendor/jsQR-LICENSE.txt', './manifest.json', './favicon.ico', './icon.png']
+const CACHE_NAME = CACHE_PREFIX + '2026-12-13-hardening-batch'
+const ASSETS = ['./', './index.html', './scratchpad.css', './modules.css', './scratchpad.js', './board.js', './diff.js', './calc.js', './workspace.js', './vault.js', './autolock.js', './modules-ui.js', './viewer.js', './app.js', './workflow.js', './clipper.js', './workflow-ui.js', './hashpad-clipper.user.js', './toolkit.js', './toolkit-ui.js', './snapshots.js', './extras.js', './toolkit.css', './standalone-shell.js', './vendor/qrcodegen.js', './vendor/jsQR.js', './vendor/jsQR-LICENSE.txt', './manifest.json', './favicon.ico', './icon.png']
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()))

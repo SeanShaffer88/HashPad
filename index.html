@@ -2,11 +2,11 @@
 <html lang="en" data-theme="crimson">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HashPad — Stateless URL Scratchpad</title>
   <link rel="stylesheet" href="toolkit.css">
-  <link rel="stylesheet" href="scratchpad.css"><link rel="stylesheet" href="modules.css"><link rel="manifest" href="manifest.json"><link rel="icon" href="favicon.ico"><meta name="referrer" content="no-referrer"><script src="scratchpad.js" defer></script><script src="board.js" defer></script><script src="diff.js" defer></script><script src="calc.js" defer></script><script src="workspace.js" defer></script><script src="vault.js" defer></script><script src="modules-ui.js" defer></script><script src="toolkit.js" defer></script><script src="toolkit-ui.js" defer></script><script src="vendor/qrcodegen.js" defer></script><script src="vendor/jsQR.js" defer></script><script src="workflow.js" defer></script><script src="clipper.js" defer></script><script src="workflow-ui.js" defer></script><script src="extras.js" defer></script><script src="standalone-shell.js" defer></script><script src="app.js" defer></script>
+  <link rel="stylesheet" href="scratchpad.css"><link rel="stylesheet" href="modules.css"><link rel="manifest" href="manifest.json"><link rel="icon" href="favicon.ico"><meta name="referrer" content="no-referrer"><script src="scratchpad.js" defer></script><script src="board.js" defer></script><script src="diff.js" defer></script><script src="calc.js" defer></script><script src="workspace.js" defer></script><script src="vault.js" defer></script><script src="autolock.js" defer></script><script src="modules-ui.js" defer></script><script src="toolkit.js" defer></script><script src="toolkit-ui.js" defer></script><script src="vendor/qrcodegen.js" defer></script><script src="vendor/jsQR.js" defer></script><script src="workflow.js" defer></script><script src="clipper.js" defer></script><script src="workflow-ui.js" defer></script><script src="snapshots.js" defer></script><script src="extras.js" defer></script><script src="standalone-shell.js" defer></script><script src="viewer.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
   <div class="app">
@@ -28,7 +28,7 @@
         <div>
           <span class="section-label">Share &amp; Copy</span>
           <div class="btn-stack">
-            <button class="tool-btn primary" id="copyEditUrl">Copy Edit Link</button><button class="tool-btn" id="vaultProtect">Lock with Passphrase</button><button class="tool-btn" id="vaultLock" hidden>Lock Now</button><button class="tool-btn" id="vaultRemove" hidden>Remove Protection</button><span id="vaultStatus" role="status">Unprotected</span>
+            <button class="tool-btn primary" id="copyEditUrl">Copy Edit Link</button><button class="tool-btn" id="vaultProtect">Lock with Passphrase</button><button class="tool-btn" id="vaultLock" hidden>Lock Now</button><button class="tool-btn" id="vaultRemove" hidden>Remove Protection</button><span id="vaultStatus" role="status">Unprotected</span><label class="check-row">Auto-Lock <select id="vaultAutoLock" aria-label="Auto-Lock Idle Time"><option value="0">Off</option><option value="60000">1 minute idle</option><option value="300000">5 minutes idle</option><option value="900000">15 minutes idle</option><option value="1800000">30 minutes idle</option></select></label>
             <button class="tool-btn" id="copyViewUrl">Copy Read-Only View Link</button>
             <button class="tool-btn" id="copyCleanText">Copy Clean Text</button><button class="tool-btn" id="copyCleanPrompt">Copy Clean Prompt</button><label class="check-row"><input id="view-mode" type="checkbox"> Read-Only View</label>
           </div>
