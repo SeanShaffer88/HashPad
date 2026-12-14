@@ -35,7 +35,8 @@ Expiry is a hint, not access control. JWT inspection does not verify signatures.
 Markdown is a safe subset; diagram syntax is deliberately smaller than Mermaid.
 Desktop tray hosting, browser clipping and reviewed WFBP handoff are specified in [Workflow And Capture](workflow-companion.md).
 
-Modules: `workspace.js` owns wire validation; `toolkit.js` owns pure transforms and
+Modules: `snapshots.js` owns snapshot storage; `viewer.js` owns the read-only
+viewer; `autolock.js` owns the auto-lock timer; `workspace.js` owns wire validation; `toolkit.js` owns pure transforms and
 parsers; `toolkit-ui.js` owns derived canvases; `extras.js` owns browser adapters
 (storage, camera, channel, downloads and palette); `app.js` owns URL/Vault state.
 Skills: frontend-ui-engineering (native controls and responsive finish gate),

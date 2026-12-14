@@ -15,8 +15,10 @@ All modules are original fork code under the root MIT LICENSE. They use standard
 Validation rejects unsupported types, unknown schema fields, and resource-limit violations. Rendering and clipboard/export authorization belong to the app adapter. Only the app owns revision sequencing and secret lifecycle. Domain APIs do not read the DOM. Vault uses `workspace.js` and `scratchpad.js`; Workspace's legacy import uses Scratchpad. Load classic scripts in the order declared by index.html; browser Vault additionally needs native SubtleCrypto.
 
 `toolkit-ui.js` consumes HashTools and renders derived views with DOM text nodes.
-`extras.js` owns browser adapters (IndexedDB, BroadcastChannel, camera, palette and
-downloads). Neither adapter starts work until its explicit `create(host)` call.
+`extras.js` owns browser adapters (BroadcastChannel, camera, palette and
+downloads). `snapshots.js` owns IndexedDB snapshot storage. `viewer.js` owns the
+read-only viewer and the safe style rules. `autolock.js` owns the HashVault
+auto-lock timer. It holds no key and no text. Neither adapter starts work until its explicit `create(host)` call.
 Vault continues to encrypt the complete validated wire document, including v3
 bundles. QR vendor scripts are separately licensed; see `vendor/README.md`.
 
