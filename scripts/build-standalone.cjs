@@ -6,6 +6,9 @@ const read = (name) =>
   fs.readFileSync(path.join(root, name), 'utf8').replace(/\r\n/g, '\n')
 let html = read('index.html'),
   scripts = []
+// The exported single file must run its own embedded scripts and styles.
+// It has no remote content. The hosted and on-disk app keep the strict policy.
+html = html.replace("script-src 'self'; style-src 'self'", "script-src 'unsafe-inline'; style-src 'unsafe-inline'")
 html = html.replace(/<script src="([^"]+)" defer><\/script>/g, (_, name) => {
   if (name !== 'standalone-shell.js') scripts.push(name)
   return ''
